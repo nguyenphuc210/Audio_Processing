@@ -1,0 +1,74 @@
+{
+  "num_sentences": 5,
+  "dsp_mean_rtf": 0.015,
+  "acoustic_separation": {
+    "question": {
+      "mean_delta_head_hz": -0.0,
+      "mean_delta_tail_hz": 33.4
+    },
+    "confirmation": {
+      "mean_delta_head_hz": -0.11,
+      "mean_delta_tail_hz": -23.96
+    },
+    "repetition": {
+      "mean_delta_head_hz": 56.83,
+      "mean_delta_tail_hz": 21.1
+    }
+  },
+  "neural_prosody_predictor": {
+    "data_source": "real_processed_pt",
+    "eval_split": "held_out_test",
+    "eval_samples": 24,
+    "val_samples": 24,
+    "f0_mae_clusters": 1.265,
+    "f0_exact_acc_pct": 29.09,
+    "f0_within1_acc_pct": 66.36,
+    "dur_mae_clusters": 2.974,
+    "dur_exact_acc_pct": 13.25,
+    "dur_within1_acc_pct": 35.06,
+    "mean_10bin_f0_trajectory": {
+      "question": [
+        8.416666666666666,
+        8.203703703703704,
+        8.324074074074074,
+        8.944444444444445,
+        7.7407407407407405,
+        8.63888888888889,
+        8.944444444444445,
+        8.731481481481483,
+        8.601851851851853,
+        9.416666666666666
+      ],
+      "confirmation": [
+        8.166666666666666,
+        8.027777777777777,
+        7.935185185185184,
+        8.694444444444445,
+        7.361111111111112,
+        8.074074074074074,
+        8.694444444444445,
+        8.564814814814817,
+        8.268518518518519,
+        8.5
+      ],
+      "repetition": [
+        8.583333333333334,
+        8.574074074074074,
+        8.972222222222221,
+        9.86111111111111,
+        8.064814814814817,
+        9.24074074074074,
+        9.444444444444445,
+        9.046296296296296,
+        9.0,
+        10.083333333333334
+      ]
+    }
+  },
+  "outputs": {
+    "triplet_metrics_csv": "D:\\Year4\\XLAT\\Project\\evaluation\\triplet_metrics.csv",
+    "survey_sheet_csv": "D:\\Year4\\XLAT\\Project\\evaluation\\survey_listening_sheet.csv",
+    "fig1": "D:\\Year4\\XLAT\\Project\\evaluation\\figures\\fig1_triplet_f0_profiles.png",
+    "fig2": "D:\\Year4\\XLAT\\Project\\evaluation\\figures\\fig2_predictor_cluster_comparison.png"
+  }
+}

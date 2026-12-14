@@ -1,0 +1,312 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.886375
+tiers? <exists>
+size = 2
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "words"
+        xmin = 0
+        xmax = 2.886375
+        intervals: size = 27
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.060133
+            text = ""
+        intervals [2]:
+            xmin = 0.060133
+            xmax = 0.160354
+            text = "Tài"
+        intervals [3]:
+            xmin = 0.160354
+            xmax = 0.200443
+            text = ""
+        intervals [4]:
+            xmin = 0.200443
+            xmax = 0.320708
+            text = "khoản"
+        intervals [5]:
+            xmin = 0.320708
+            xmax = 0.400885
+            text = ""
+        intervals [6]:
+            xmin = 0.400885
+            xmax = 0.501107
+            text = "máy"
+        intervals [7]:
+            xmin = 0.501107
+            xmax = 0.601328
+            text = ""
+        intervals [8]:
+            xmin = 0.601328
+            xmax = 0.761682
+            text = "chủ"
+        intervals [9]:
+            xmin = 0.761682
+            xmax = 0.901992
+            text = ""
+        intervals [10]:
+            xmin = 0.901992
+            xmax = 1.002214
+            text = "GPU"
+        intervals [11]:
+            xmin = 1.002214
+            xmax = 1.062346
+            text = ""
+        intervals [12]:
+            xmin = 1.062346
+            xmax = 1.182612
+            text = "GPU"
+        intervals [13]:
+            xmin = 1.182612
+            xmax = 1.403099
+            text = ""
+        intervals [14]:
+            xmin = 1.403099
+            xmax = 1.443188
+            text = "GPU"
+        intervals [15]:
+            xmin = 1.443188
+            xmax = 1.763896
+            text = ""
+        intervals [16]:
+            xmin = 1.763896
+            xmax = 1.844073
+            text = "vẫn"
+        intervals [17]:
+            xmin = 1.844073
+            xmax = 1.904206
+            text = ""
+        intervals [18]:
+            xmin = 1.904206
+            xmax = 2.004427
+            text = "còn"
+        intervals [19]:
+            xmin = 2.004427
+            xmax = 2.064560
+            text = ""
+        intervals [20]:
+            xmin = 2.064560
+            xmax = 2.164781
+            text = "đủ"
+        intervals [21]:
+            xmin = 2.164781
+            xmax = 2.244958
+            text = ""
+        intervals [22]:
+            xmin = 2.244958
+            xmax = 2.345180
+            text = "giờ"
+        intervals [23]:
+            xmin = 2.345180
+            xmax = 2.405313
+            text = ""
+        intervals [24]:
+            xmin = 2.405313
+            xmax = 2.545622
+            text = "chạy"
+        intervals [25]:
+            xmin = 2.545622
+            xmax = 2.645844
+            text = ""
+        intervals [26]:
+            xmin = 2.645844
+            xmax = 2.766109
+            text = "chứ"
+        intervals [27]:
+            xmin = 2.766109
+            xmax = 2.886375
+            text = ""
+    item [2]:
+        class = "IntervalTier"
+        name = "phones"
+        xmin = 0
+        xmax = 2.886375
+        intervals: size = 46
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.060133
+            text = "sil"
+        intervals [2]:
+            xmin = 0.060133
+            xmax = 0.100221
+            text = "t_1"
+        intervals [3]:
+            xmin = 0.100221
+            xmax = 0.140310
+            text = "a_1"
+        intervals [4]:
+            xmin = 0.140310
+            xmax = 0.160354
+            text = "i_end_1"
+        intervals [5]:
+            xmin = 0.160354
+            xmax = 0.200443
+            text = "sil"
+        intervals [6]:
+            xmin = 0.200443
+            xmax = 0.240531
+            text = "kh_3"
+        intervals [7]:
+            xmin = 0.240531
+            xmax = 0.280620
+            text = "w_med_3"
+        intervals [8]:
+            xmin = 0.280620
+            xmax = 0.300664
+            text = "a_3"
+        intervals [9]:
+            xmin = 0.300664
+            xmax = 0.320708
+            text = "n_end_3"
+        intervals [10]:
+            xmin = 0.320708
+            xmax = 0.400885
+            text = "sil"
+        intervals [11]:
+            xmin = 0.400885
+            xmax = 0.440974
+            text = "m_2"
+        intervals [12]:
+            xmin = 0.440974
+            xmax = 0.481063
+            text = "a_2"
+        intervals [13]:
+            xmin = 0.481063
+            xmax = 0.501107
+            text = "y_end_2"
+        intervals [14]:
+            xmin = 0.501107
+            xmax = 0.601328
+            text = "sil"
+        intervals [15]:
+            xmin = 0.601328
+            xmax = 0.691527
+            text = "ch_3"
+        intervals [16]:
+            xmin = 0.691527
+            xmax = 0.761682
+            text = "u_3"
+        intervals [17]:
+            xmin = 0.761682
+            xmax = 0.901992
+            text = "sil"
+        intervals [18]:
+            xmin = 0.901992
+            xmax = 0.952103
+            text = "j_0"
+        intervals [19]:
+            xmin = 0.952103
+            xmax = 1.002214
+            text = "i_end_0"
+        intervals [20]:
+            xmin = 1.002214
+            xmax = 1.062346
+            text = "sil"
+        intervals [21]:
+            xmin = 1.062346
+            xmax = 1.122479
+            text = "p_0"
+        intervals [22]:
+            xmin = 1.122479
+            xmax = 1.182612
+            text = "i_0"
+        intervals [23]:
+            xmin = 1.182612
+            xmax = 1.403099
+            text = "sil"
+        intervals [24]:
+            xmin = 1.403099
+            xmax = 1.443188
+            text = "u_0"
+        intervals [25]:
+            xmin = 1.443188
+            xmax = 1.763896
+            text = "sil"
+        intervals [26]:
+            xmin = 1.763896
+            xmax = 1.793962
+            text = "v_4"
+        intervals [27]:
+            xmin = 1.793962
+            xmax = 1.824029
+            text = "â_4"
+        intervals [28]:
+            xmin = 1.824029
+            xmax = 1.844073
+            text = "n_end_4"
+        intervals [29]:
+            xmin = 1.844073
+            xmax = 1.904206
+            text = "sil"
+        intervals [30]:
+            xmin = 1.904206
+            xmax = 1.944294
+            text = "c_1"
+        intervals [31]:
+            xmin = 1.944294
+            xmax = 1.984383
+            text = "o_1"
+        intervals [32]:
+            xmin = 1.984383
+            xmax = 2.004427
+            text = "n_end_1"
+        intervals [33]:
+            xmin = 2.004427
+            xmax = 2.064560
+            text = "sil"
+        intervals [34]:
+            xmin = 2.064560
+            xmax = 2.114671
+            text = "đ_3"
+        intervals [35]:
+            xmin = 2.114671
+            xmax = 2.164781
+            text = "u_3"
+        intervals [36]:
+            xmin = 2.164781
+            xmax = 2.244958
+            text = "sil"
+        intervals [37]:
+            xmin = 2.244958
+            xmax = 2.315113
+            text = "gi_1"
+        intervals [38]:
+            xmin = 2.315113
+            xmax = 2.345180
+            text = "ơ_1"
+        intervals [39]:
+            xmin = 2.345180
+            xmax = 2.405313
+            text = "sil"
+        intervals [40]:
+            xmin = 2.405313
+            xmax = 2.475467
+            text = "ch_5"
+        intervals [41]:
+            xmin = 2.475467
+            xmax = 2.525578
+            text = "a_5"
+        intervals [42]:
+            xmin = 2.525578
+            xmax = 2.545622
+            text = "y_end_5"
+        intervals [43]:
+            xmin = 2.545622
+            xmax = 2.645844
+            text = "sil"
+        intervals [44]:
+            xmin = 2.645844
+            xmax = 2.715999
+            text = "ch_2"
+        intervals [45]:
+            xmin = 2.715999
+            xmax = 2.766109
+            text = "ư_2"
+        intervals [46]:
+            xmin = 2.766109
+            xmax = 2.886375
+            text = "sil"

@@ -1,0 +1,10 @@
+- Giới thiệu/mở đầu
+- Chương 1: CSLT: 
+		+ Đặt vấn đề: Tại sao làm đề tài?
+		+ Áp dụng các kiến thức nào để làm đề tài
+
+- Chương 2: Giải pháp:
+- Chương 3: Phân tích thiết kế hệ thống và thử nghiệm (usecase,...)
+Kết luận
+TLTK
+

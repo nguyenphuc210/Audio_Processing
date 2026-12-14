@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversational Vietnamese TTS — Hỏi, Xác nhận & Nhắc lại</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎙️</div>
+        <div>
+          <h1>Conversational Vietnamese TTS</h1>
+          <p>Tổng hợp tiếng nói hội thoại: Phân biệt <strong>Câu hỏi</strong>, <strong>Xác nhận</strong> &amp; <strong>Nhắc lại</strong></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="apiStatusBadge" class="status-pill status-checking" title="Trạng thái kết nối Backend API">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">Đang kiểm tra API...</span>
+        </div>
+        <button id="toggleApiConfigBtn" class="btn-ghost" type="button" title="Cấu hình địa chỉ Backend API">
+          ⚙️ API URL
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Backend Endpoint Config (Dùng khi deploy Frontend lên Vercel) -->
+    <section id="apiConfigPanel" class="config-banner hidden">
+      <div class="config-inner">
+        <div>
+          <strong>Địa chỉ Backend API (FastAPI):</strong>
+          <span class="muted">Khi chạy cục bộ giữ <code>http://127.0.0.1:8000</code>. Khi deploy lên Vercel, nhập URL Backend (Hugging Face Spaces / Render / Tunnel).</span>
+        </div>
+        <div class="config-controls">
+          <input id="apiBaseUrlInput" type="url" placeholder="http://127.0.0.1:8000" />
+          <button id="saveApiUrlBtn" class="btn-primary-sm" type="button">Lưu &amp; Kiểm tra</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="single" type="button" role="tab" aria-selected="true">
+        🎙️ Tổng hợp &amp; Phân tích Chi tiết
+      </button>
+      <button class="tab-btn" data-tab="triplet" type="button" role="tab" aria-selected="false">
+        ⚖️ So sánh Bộ ba Ngữ điệu (Triplet Compare)
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: SINGLE SYNTHESIS ==================== -->
+    <main id="tab-single" class="tab-panel active">
+      <div class="grid-two-col">
+        <!-- Left Controls Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2>1. Thiết lập Đầu vào &amp; Ngữ cảnh</h2>
+            <button id="autoDetectBtn" class="btn-outline-sm" type="button">
+              🔍 Tự nhận diện loại câu
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="singleText">Nội dung câu tiếng Việt</label>
+            <textarea id="singleText" rows="3" placeholder="Nhập câu tiếng Việt cần tổng hợp...">Bạn vừa nộp bài tập lớn môn xử lý tiếng nói rồi à?</textarea>
+            <div id="detectBanner" class="detect-hint hidden"></div>
+          </div>
+
+          <div class="field">
+            <label>Ngữ cảnh Hội thoại (Dialogue Act)</label>
+            <div class="act-grid" id="actSelector">
+              <button type="button" class="act-card" data-act="neutral">
+                <span class="act-emoji">⚪</span>
+                <div>
+                  <strong>Trung tính</strong>
+                  <small>Baseline gốc</small>
+                </div>
+              </button>
+              <button type="button" class="act-card active" data-act="question">
+                <span class="act-emoji">❓</span>
+                <div>
+                  <strong>Câu hỏi</strong>
+                  <small>Lên giọng cuối câu</small>
+                </div>
+              </button>
+              <button type="button" class="act-card" data-act="confirmation">
+                <span class="act-emoji">✅</span>
+                <div>
+                  <strong>Xác nhận</strong>
+                  <small>Hạ giọng dứt khoát</small>
+                </div>
+              </button>
+              <button type="button" class="act-card" data-act="repetition">
+                <span class="act-emoji">🔄</span>
+                <div>
+                  <strong>Nhắc lại</strong>
+                  <small>Nhấn cao độ từ khóa</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="singleVoice">Giọng đọc nền tảng</label>
+              <select id="singleVoice">
+                <option value="0">Nữ (Hoài My — Chuẩn Bắc)</option>
+                <option value="1">Nam (Nam Minh — Chuẩn Bắc)</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="advanced-box">
+            <summary>⚙️ Điều chỉnh Tham số Ngữ điệu (Controllable Prosody)</summary>
+            <div class="sliders-wrap">
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="pitchShiftSlider">Dịch chuyển cao độ F0 (Semitones)</label>
+                  <span id="pitchShiftVal" class="mono-badge">0.0 st</span>
+                </div>
+                <input id="pitchShiftSlider" type="range" min="-6" max="6" step="0.5" value="0" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="speedSlider">Tốc độ nói (Speaking Rate)</label>
+                  <span id="speedVal" class="mono-badge">1.00x</span>
+                </div>
+                <input id="speedSlider" type="range" min="0.7" max="1.3" step="0.05" value="1.0" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="rangeSlider">Cường độ biến thiên ngữ điệu</label>
+                  <span id="rangeVal" class="mono-badge">1.00x</span>
+                </div>
+                <input id="rangeSlider" type="range" min="0.5" max="1.5" step="0.1" value="1.0" />
+              </div>
+            </div>
+          </details>
+
+          <button id="singleSynthBtn" class="btn-primary-lg" type="button">
+            🚀 Tổng hợp Tiếng nói &amp; Phân tích Ngữ điệu
+          </button>
+
+          <div class="presets-box">
+            <span class="presets-title">💡 Mẫu thử nhanh (Bộ ba Triplets):</span>
+            <div class="preset-chips">
+              <button type="button" class="chip" data-text="Bạn vừa nộp bài tập lớn môn xử lý tiếng nói rồi à?" data-act="question">❓ Hỏi bài tập</button>
+              <button type="button" class="chip" data-text="Tôi vừa nộp bài tập lớn môn xử lý tiếng nói rồi đấy." data-act="confirmation">✅ Xác nhận đã nộp</button>
+              <button type="button" class="chip" data-text="Bài tập lớn á? Nộp rồi cơ à?" data-act="repetition">🔄 Nhắc lại ngạc nhiên</button>
+              <button type="button" class="chip" data-text="Chiều nay nhóm mình họp lúc năm giờ đúng không?" data-act="question">❓ Hỏi giờ họp</button>
+              <button type="button" class="chip" data-text="Năm giờ chiều? Sao họp muộn thế?" data-act="repetition">🔄 Nhắc lại giờ họp</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Output & Visualizations Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2>2. Âm thanh &amp; Phân tích Âm học</h2>
+            <a id="singleDownloadBtn" class="btn-outline-sm disabled" download="synthesized.wav">⬇️ Tải WAV</a>
+          </div>
+
+          <div id="singleEmptyState" class="empty-state">
+            <p>Nhập văn bản tiếng Việt bên trái và nhấn <strong>Tổng hợp Tiếng nói</strong> để nghe âm thanh, xem dạng sóng, đường cong cao độ <code>F0</code> và chuỗi nhãn 15 cụm.</p>
+          </div>
+
+          <div id="singleResultArea" class="hidden">
+            <div class="audio-box">
+              <audio id="singleAudioPlayer" controls></audio>
+              <canvas id="singleWaveformCanvas" width="720" height="90"></canvas>
+            </div>
+
+            <!-- KPI Metrics -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">F0 Trung bình</span>
+                <strong id="kpiMeanF0">—</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">F0 Đầu câu (0-40%)</span>
+                <strong id="kpiHeadF0">—</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">F0 Đuôi câu (70-100%)</span>
+                <strong id="kpiTailF0">—</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Thời lượng / RTF</span>
+                <strong id="kpiRtf">—</strong>
+              </div>
+            </div>
+
+            <!-- Interactive F0 Chart -->
+            <div class="chart-wrap">
+              <div class="chart-title">📈 Đường cong Cao độ F0 (Hz) theo thời gian</div>
+              <canvas id="singleF0Chart" height="170"></canvas>
+            </div>
+
+            <!-- Discrete 15-Cluster Tokens -->
+            <div class="tokens-panel">
+              <div class="tokens-section">
+                <div class="tokens-head">
+                  <span>🔢 Chuỗi nhãn F0 rời rạc 15 cụm (đo trên âm thanh, 8 đoạn)</span>
+                  <small>1 (trầm) → 15 (bổng)</small>
+                </div>
+                <div id="acousticTokensRow" class="token-pills"></div>
+              </div>
+
+              <div class="tokens-section" id="neuralTokensSection">
+                <div class="tokens-head">
+                  <span>🧠 Dự đoán từ PyTorch <code>ProsodyPredictor</code> (cấp âm vị)</span>
+                  <small id="neuralPhonemeCount"></small>
+                </div>
+                <div class="sub-label">Nhãn F0 (1..15):</div>
+                <div id="neuralF0TokensRow" class="token-pills compact"></div>
+                <div class="sub-label">Nhãn Duration (1..15):</div>
+                <div id="neuralDurTokensRow" class="token-pills compact"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 2: TRIPLET COMPARISON ==================== -->
+    <main id="tab-triplet" class="tab-panel">
+      <section class="card mb-16">
+        <div class="card-header">
+          <h2>⚖️ So sánh Cùng 1 Câu Văn bản trên 4 Chế độ Ngữ điệu</h2>
+        </div>
+        <p class="muted mb-12">
+          Nhập một câu tiếng Việt trung tính bất kỳ. Hệ thống giữ nguyên giọng gốc và tạo đồng thời 4 phiên bản
+          (<strong>Trung tính</strong>, <strong>Câu hỏi</strong>, <strong>Xác nhận</strong>, <strong>Nhắc lại</strong>) để đối chiếu trực quan đường cong <code>F0</code>.
+        </p>
+
+        <div class="triplet-form-grid">
+          <div class="field">
+            <label for="tripletText">Văn bản đối chiếu</label>
+            <input id="tripletText" type="text" value="Hôm nay bạn đi học về rồi à" />
+          </div>
+          <div class="field">
+            <label for="tripletVoice">Giọng đọc</label>
+            <select id="tripletVoice">
+              <option value="0">Nữ (Hoài My — Chuẩn Bắc)</option>
+              <option value="1">Nam (Nam Minh — Chuẩn Bắc)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tripletRange">Cường độ ngữ điệu: <span id="tripletRangeVal" class="mono-badge">1.00x</span></label>
+            <input id="tripletRange" type="range" min="0.6" max="1.5" step="0.1" value="1.0" />
+          </div>
+          <div class="field align-end">
+            <button id="tripletSynthBtn" class="btn-primary-lg" type="button">
+              ⚡ So sánh cả 3 Ngữ điệu
+            </button>
+          </div>
+        </div>
+
+        <div class="preset-chips mt-10">
+          <button type="button" class="triplet-chip" data-text="Hôm nay bạn đi học về rồi à">Hôm nay bạn đi học về rồi à</button>
+          <button type="button" class="triplet-chip" data-text="Chiều nay nhóm mình họp lúc năm giờ">Chiều nay nhóm mình họp lúc năm giờ</button>
+          <button type="button" class="triplet-chip" data-text="Anh vừa gửi báo cáo môn xử lý tiếng nói rồi">Anh vừa gửi báo cáo môn xử lý tiếng nói rồi</button>
+          <button type="button" class="triplet-chip" data-text="Độ chính xác đạt trên tám mươi phần trăm">Độ chính xác đạt trên tám mươi phần trăm</button>
+        </div>
+      </section>
+
+      <div id="tripletResultsArea" class="hidden">
+        <!-- 4 Audio Players Grid -->
+        <div class="triplet-cards-grid" id="tripletCardsGrid"></div>
+
+        <!-- Overlay Chart & Comparison Table -->
+        <div class="grid-two-col mt-16">
+          <section class="card">
+            <div class="card-header">
+              <h3>📈 Biểu đồ Chồng Đường cong F0 (0% → 100% câu)</h3>
+            </div>
+            <canvas id="tripletOverlayChart" height="220"></canvas>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h3>📊 Bảng Đối chiếu Định lượng</h3>
+            </div>
+            <div class="table-scroll">
+              <table class="metrics-table">
+                <thead>
+                  <tr>
+                    <th>Ngữ cảnh</th>
+                    <th>Thời lượng</th>
+                    <th>F0 TB</th>
+                    <th>F0 Đầu (Δ)</th>
+                    <th>F0 Đuôi (Δ)</th>
+                  </tr>
+                </thead>
+                <tbody id="tripletTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Đồ án Xử lý Âm thanh và Tiếng nói • Kế thừa biểu diễn ngữ điệu rời rạc 15 cụm (<em>Samsung AI — Paper.pdf</em>) &amp; Kiểm soát ngữ điệu đa chiều (<em>Apple — 2009.06775</em>)</span>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,29 @@
+# Python & Cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Environment & Secrets
+.env
+*.env
+APIkeys*.txt
+*secret*
+.venv/
+venv/
+
+# Verification & Temporary Outputs
+checkpoints_verify/
+data/processed_verify/
+data/raw_wavs_v2_rejected/
+data/raw_wavs_v4_staging/
+demo_outputs/
+evaluation/test_ref_synth/
+tmp_*.mp3
+tmp_*.wav
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+*.stackdump
+

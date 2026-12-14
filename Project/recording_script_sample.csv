@@ -1,0 +1,181 @@
+triplet_id,sentence_id,type,text,intonation_guide,target_audio_name
+TRIP_001,TRIP_001_Q,question,Bạn vừa nộp bài tập lớn môn xử lý tiếng nói rồi à?,Lên giọng ở cuối câu ("rồi à"), âm vực cao, giọng tò mò,TRIP_001_Q.wav
+TRIP_001,TRIP_001_C,confirmation,Tôi vừa nộp bài tập lớn môn xử lý tiếng nói rồi đấy.,Xuống giọng dứt khoát ở cuối câu ("rồi đấy"), nhịp độ đều, khẳng định,TRIP_001_C.wav
+TRIP_001,TRIP_001_R,repetition,Bài tập lớn á? Nộp rồi cơ à?,Nhấn mạnh và kéo dài từ "Bài tập lớn á", ngừng 0.2s rồi đọc vội ngạc nhiên,TRIP_001_R.wav
+TRIP_002,TRIP_002_Q,question,Chiều nay nhóm mình họp lúc năm giờ đúng không?,Cao độ tăng dần về cuối ("đúng không"), giọng thăm dò,TRIP_002_Q.wav
+TRIP_002,TRIP_002_C,confirmation,Chiều nay nhóm mình họp lúc năm giờ nhé.,Âm lượng đều đặn, hạ nhẹ ở cuối câu, ngữ điệu chốt lịch,TRIP_002_C.wav
+TRIP_002,TRIP_002_R,repetition,Năm giờ chiều? Sao họp muộn thế?,Tăng vọt F0 và ngân nhẹ ở "Năm giờ chiều", thể hiện chất vấn,TRIP_002_R.wav
+TRIP_003,TRIP_003_Q,question,Mô hình huấn luyện đã chạy xong hết chưa bạn?,Lên giọng ở từ "chưa bạn", âm vực nâng cao rõ rệt,TRIP_003_Q.wav
+TRIP_003,TRIP_003_C,confirmation,Mô hình huấn luyện đã chạy xong hết rồi bạn.,Giọng dứt khoát, thanh bằng hoặc đi xuống, thể hiện sự hoàn thành,TRIP_003_C.wav
+TRIP_003,TRIP_003_R,repetition,Chạy xong hết rồi? Nhanh thế á?,Kéo dài âm tiết "hết rồi", cao độ đẩy cao ở "Nhanh thế á",TRIP_003_R.wav
+TRIP_004,TRIP_004_Q,question,Thầy giáo đã gửi phản hồi về đề cương đồ án rồi hả?,Lên giọng hỏi ở "rồi hả", tiết tấu nhanh,TRIP_004_Q.wav
+TRIP_004,TRIP_004_C,confirmation,Thầy giáo đã gửi phản hồi về đề cương đồ án rồi.,Giọng điềm tĩnh, hạ thấp nhẹ ở âm tiết cuối "rồi",TRIP_004_C.wav
+TRIP_004,TRIP_004_R,repetition,Thầy gửi phản hồi rồi? Đề cương qua chưa?,Nhấn mạnh vào "Thầy gửi phản hồi rồi", ngữ điệu hồi hộp,TRIP_004_R.wav
+TRIP_005,TRIP_005_Q,question,Bạn có chắc thuật toán FastSpeech hai tối ưu hơn không?,Nhấn vào "chắc", cao độ nâng lên ở "hơn không",TRIP_005_Q.wav
+TRIP_005,TRIP_005_C,confirmation,Tôi chắc chắn thuật toán FastSpeech hai tối ưu hơn nhiều.,Giọng mạnh mẽ, khẳng định ở "chắc chắn", kết thúc dứt khoát,TRIP_005_C.wav
+TRIP_005,TRIP_005_R,repetition,FastSpeech hai á? Tối ưu hơn thật không?,Nhấn mạnh kéo dài "FastSpeech hai á", ngữ điệu nghi ngờ,TRIP_005_R.wav
+TRIP_006,TRIP_006_Q,question,Chúng ta cần thu âm thêm ba trăm câu nữa đúng chứ?,Lên giọng hỏi ở "đúng chứ", nhịp nói vừa phải,TRIP_006_Q.wav
+TRIP_006,TRIP_006_C,confirmation,Chúng ta cần thu âm thêm ba trăm câu nữa đấy.,Hạ giọng ở cuối, giọng quả quyết,TRIP_006_C.wav
+TRIP_006,TRIP_006_R,repetition,Ba trăm câu nữa? Nhiều thế cơ à?,Nhấn mạnh ngắt quãng "Ba trăm câu nữa", cao độ vút lên thể hiện sự choáng ngợp,TRIP_006_R.wav
+TRIP_007,TRIP_007_Q,question,File âm thanh này có bị lẫn tiếng ồn bên ngoài không?,Giọng thăm dò, lên cao độ ở "ngoài không",TRIP_007_Q.wav
+TRIP_007,TRIP_007_C,confirmation,File âm thanh này hoàn toàn không bị lẫn tiếng ồn.,Ngữ điệu phẳng, dứt khoát ở "tiếng ồn",TRIP_007_C.wav
+TRIP_007,TRIP_007_R,repetition,Lẫn tiếng ồn á? Nghe lại xem nào?,Nhấn mạnh vào "Lẫn tiếng ồn á", ngữ điệu kiểm chứng,TRIP_007_R.wav
+TRIP_008,TRIP_008_Q,question,Độ chính xác phân loại ngữ điệu đã đạt trên tám mươi phần trăm chưa?,Lên giọng ở cụm cuối "phần trăm chưa",TRIP_008_Q.wav
+TRIP_008,TRIP_008_C,confirmation,Độ chính xác phân loại ngữ điệu đã đạt trên tám mươi phần trăm rồi.,Âm lượng ổn định, hạ giọng ở "phần trăm rồi",TRIP_008_C.wav
+TRIP_008,TRIP_008_R,repetition,Trên tám mươi phần trăm? Cao thế á?,Nhấn mạnh kéo dài số lượng "tám mươi phần trăm", giọng bất ngờ,TRIP_008_R.wav
+TRIP_009,TRIP_009_Q,question,Bạn có muốn thử nghiệm với giọng đọc của người thứ hai không?,Ngữ điệu mời gọi, cao dần về cuối "thứ hai không",TRIP_009_Q.wav
+TRIP_009,TRIP_009_C,confirmation,Tôi muốn thử nghiệm với giọng đọc của người thứ hai ngay bây giờ.,Khẳng định, tốc độ nói nhanh gọn,TRIP_009_C.wav
+TRIP_009,TRIP_009_R,repetition,Người thứ hai á? Giọng nam hay nữ?,Tăng cao độ ở "thứ hai á", ngắt nghỉ ngắn rồi hỏi tiếp,TRIP_009_R.wav
+TRIP_010,TRIP_010_Q,question,Giao diện web demo đã hoàn thành chức năng phát âm thanh chưa nhỉ?,Lên giọng nhẹ nhàng, âm tiết "nhỉ" ngân dài,TRIP_010_Q.wav
+TRIP_010,TRIP_010_C,confirmation,Giao diện web demo đã hoàn thành chức năng phát âm thanh rồi nhé.,Thân thiện, dứt khoát, âm vực trung bình,TRIP_010_C.wav
+TRIP_010,TRIP_010_R,repetition,Phát âm thanh được rồi à? Đâu xem thử nào?,Cao độ nhấn mạnh ở "Phát âm thanh", nhịp nói phấn khởi,TRIP_010_R.wav
+TRIP_011,TRIP_011_Q,question,Sáng mai bạn có đi thư viện sớm với mình không?,Lên giọng ở cuối "mình không", ngữ điệu rủ rê,TRIP_011_Q.wav
+TRIP_011,TRIP_011_C,confirmation,Sáng mai mình chắc chắn đi thư viện sớm cùng bạn.,Hạ giọng chắc chắn ở "cùng bạn", nhịp đều,TRIP_011_C.wav
+TRIP_011,TRIP_011_R,repetition,Đi thư viện sớm? Mấy giờ mà sớm?,Đẩy cao F0 ở "thư viện sớm", ngắt ngắn rồi hỏi lại,TRIP_011_R.wav
+TRIP_012,TRIP_012_Q,question,Mưa bên ngoài đã tạnh hẳn chưa cậu?,Nâng cao độ nhẹ ở "chưa cậu", thanh hỏi mở rộng,TRIP_012_Q.wav
+TRIP_012,TRIP_012_C,confirmation,Mưa bên ngoài tạnh hẳn rồi cậu ạ.,Hạ giọng êm ở "cậu ạ", giọng điềm tĩnh,TRIP_012_C.wav
+TRIP_012,TRIP_012_R,repetition,Tạnh hẳn rồi á? Sao nãy còn to thế?,Vút cao ở "Tạnh hẳn rồi á", ngạc nhiên,TRIP_012_R.wav
+TRIP_013,TRIP_013_Q,question,Đơn hàng sách chuyên ngành đã giao tới ký túc xá chưa?,Lên giọng nghi vấn ở "xá chưa",TRIP_013_Q.wav
+TRIP_013,TRIP_013_C,confirmation,Đơn hàng sách chuyên ngành vừa giao tới ký túc xá xong.,Khẳng định dứt khoát ở "xá xong",TRIP_013_C.wav
+TRIP_013,TRIP_013_R,repetition,Giao tới ký túc xá? Ai nhận hộ thế?,Nhấn mạnh cụm "ký túc xá", nhịp hỏi dồn,TRIP_013_R.wav
+TRIP_014,TRIP_014_Q,question,Bạn đã sao lưu toàn bộ mã nguồn lên kho lưu trữ chưa?,Cao độ tăng ở "trữ chưa", kiểm tra công việc,TRIP_014_Q.wav
+TRIP_014,TRIP_014_C,confirmation,Mình đã sao lưu toàn bộ mã nguồn lên kho lưu trữ rồi.,Hạ thấp đều về cuối, giọng yên tâm,TRIP_014_C.wav
+TRIP_014,TRIP_014_R,repetition,Sao lưu hết lên rồi? Có thiếu file nào không?,Nhấn mạnh ở "Sao lưu hết lên rồi", giọng kiểm chứng,TRIP_014_R.wav
+TRIP_015,TRIP_015_Q,question,Hôm nay lớp thực hành chuyển sang phòng máy số ba phải không?,Lên giọng xác nhận ở "phải không",TRIP_015_Q.wav
+TRIP_015,TRIP_015_C,confirmation,Hôm nay lớp thực hành chuyển sang phòng máy số ba đấy.,Giọng khẳng định, hạ nhẹ ở cuối "ba đấy",TRIP_015_C.wav
+TRIP_015,TRIP_015_R,repetition,Phòng máy số ba? Không phải phòng cũ à?,Tăng cao độ rõ ở "Phòng máy số ba", ngập ngừng nhẹ,TRIP_015_R.wav
+TRIP_016,TRIP_016_Q,question,Cậu đã ăn tối gì trước khi ngồi làm đồ án chưa?,Ngữ điệu quan tâm, lên nhẹ ở "án chưa",TRIP_016_Q.wav
+TRIP_016,TRIP_016_C,confirmation,Mình ăn tối no nê trước khi ngồi làm đồ án rồi.,Nhịp thoải mái, hạ giọng ở "án rồi",TRIP_016_C.wav
+TRIP_016,TRIP_016_R,repetition,Chưa ăn tối á? Sao giờ này vẫn chưa ăn?,Cao độ vút lên ở "Chưa ăn tối á", giọng lo lắng,TRIP_016_R.wav
+TRIP_017,TRIP_017_Q,question,Tài khoản máy chủ GPU vẫn còn đủ giờ chạy chứ?,Nâng nhẹ cao độ ở "chạy chứ",TRIP_017_Q.wav
+TRIP_017,TRIP_017_C,confirmation,Tài khoản máy chủ GPU vẫn còn dư mười tiếng chạy nữa.,Giọng điềm đạm, hạ thấp ở "chạy nữa",TRIP_017_C.wav
+TRIP_017,TRIP_017_R,repetition,Còn dư mười tiếng? Tha hồ mà huấn luyện nhé?,Nhấn ở "mười tiếng", ngữ điệu hào hứng,TRIP_017_R.wav
+TRIP_018,TRIP_018_Q,question,Tuần sau lịch bảo vệ môn học rơi vào thứ tư đúng không?,Lên giọng dò hỏi ở "đúng không",TRIP_018_Q.wav
+TRIP_018,TRIP_018_C,confirmation,Tuần sau lịch bảo vệ môn học đúng vào sáng thứ tư luôn.,Hạ thấp quả quyết ở "tư luôn",TRIP_018_C.wav
+TRIP_018,TRIP_018_R,repetition,Sáng thứ tư tuần sau? Gấp thế cơ à?,Kéo dài và nâng F0 ở "Sáng thứ tư", giọng bất ngờ,TRIP_018_R.wav
+TRIP_019,TRIP_019_Q,question,Bạn thấy slide thuyết trình mới sửa nhìn ổn hơn chưa?,Lên giọng nhẹ ở "hơn chưa",TRIP_019_Q.wav
+TRIP_019,TRIP_019_C,confirmation,Mình thấy slide thuyết trình mới sửa nhìn rất ổn rồi đấy.,Hạ giọng tán thành ở "rồi đấy",TRIP_019_C.wav
+TRIP_019,TRIP_019_R,repetition,Sửa lại rồi á? Gửi mình xem bản mới với?,Nhấn mạnh "Sửa lại rồi á", tốc độ nhanh nhẹ,TRIP_019_R.wav
+TRIP_020,TRIP_020_Q,question,Cà phê đá ít đường là ly của bạn đặt phải không?,Lên cao độ ở "phải không",TRIP_020_Q.wav
+TRIP_020,TRIP_020_C,confirmation,Đúng rồi ly cà phê đá ít đường là của mình đặt đấy.,Giọng khẳng định, hạ dốc ở "đặt đấy",TRIP_020_C.wav
+TRIP_020,TRIP_020_R,repetition,Ít đường á? Tưởng bạn uống sữa đặc cơ mà?,Tăng vọt ở "Ít đường á", nhấn mạnh ngạc nhiên,TRIP_020_R.wav
+TRIP_021,TRIP_021_Q,question,Micro thu âm này cần cắm nguồn phụ bốn mươi tám vôn à?,Lên cao độ ở từ cuối "vôn à",TRIP_021_Q.wav
+TRIP_021,TRIP_021_C,confirmation,Micro thu âm này bắt buộc phải bật nguồn phụ mới chạy được.,Hạ giọng chắc chắn ở "chạy được",TRIP_021_C.wav
+TRIP_021,TRIP_021_R,repetition,Bốn mươi tám vôn á? Thế thảo nào nãy không lên tiếng?,Nhấn cao độ vào "Bốn mươi tám vôn á",TRIP_021_R.wav
+TRIP_022,TRIP_022_Q,question,Tàu điện trên cao hôm nay có chạy tăng cường buổi tối không?,Nâng giọng hỏi ở "tối không",TRIP_022_Q.wav
+TRIP_022,TRIP_022_C,confirmation,Tàu điện trên cao hôm nay chạy tăng cường đến tận mười một giờ.,Hạ dốc ở "mười một giờ", dứt khoát,TRIP_022_C.wav
+TRIP_022,TRIP_022_R,repetition,Đến mười một giờ đêm? Tiện thế cơ à?,Đẩy cao F0 ở "mười một giờ đêm",TRIP_022_R.wav
+TRIP_023,TRIP_023_Q,question,Phiếu khảo sát đánh giá chất lượng âm thanh đã gửi đủ hai mươi người chưa?,Lên giọng ở "người chưa",TRIP_023_Q.wav
+TRIP_023,TRIP_023_C,confirmation,Phiếu khảo sát đánh giá chất lượng âm thanh đã thu đủ hai mươi lăm người rồi.,Giọng khẳng định, hạ ở "người rồi",TRIP_023_C.wav
+TRIP_023,TRIP_023_R,repetition,Hai mươi lăm người? Đủ dữ liệu làm biểu đồ rồi đấy!,Nhấn mạnh cụm "Hai mươi lăm người", vui vẻ,TRIP_023_R.wav
+TRIP_024,TRIP_024_Q,question,Tần số lấy mẫu của tập dữ liệu gốc là hai mươi hai nghìn không trăm năm mươi héc à?,Lên giọng ở "héc à",TRIP_024_Q.wav
+TRIP_024,TRIP_024_C,confirmation,Toàn bộ dữ liệu âm thanh được chuẩn hóa về hai mươi hai nghìn không trăm năm mươi héc rồi.,Khẳng định rõ ràng, hạ giọng cuối câu,TRIP_024_C.wav
+TRIP_024,TRIP_024_R,repetition,Hai mươi hai nghìn héc? Không dùng bốn mươi bốn nghìn à?,Nhấn mạnh số liệu đầu câu, ngắt nghỉ nhẹ,TRIP_024_R.wav
+TRIP_025,TRIP_025_Q,question,Trong câu hỏi tiếng Việt thì cao độ cuối câu thường đi lên đúng không?,Nâng cao độ rõ ở "đúng không",TRIP_025_Q.wav
+TRIP_025,TRIP_025_C,confirmation,Trong câu xác nhận tiếng Việt thì cao độ cuối câu luôn đi xuống dứt khoát.,Hạ thấp rõ ở "dứt khoát",TRIP_025_C.wav
+TRIP_025,TRIP_025_R,repetition,Đi lên ở cuối câu? Thế còn câu có thanh nặng thì sao?,Tăng cao độ ở "Đi lên ở cuối câu", chất vấn,TRIP_025_R.wav
+TRIP_026,TRIP_026_Q,question,Đoạn ghi âm ở phòng ngủ có bị vang nhiều quá không nhỉ?,Lên giọng băn khoăn ở "không nhỉ",TRIP_026_Q.wav
+TRIP_026,TRIP_026_C,confirmation,Đoạn ghi âm trong phòng kín này nghe rất sạch và không bị vang đâu.,Hạ thấp chắc chắn ở "vang đâu",TRIP_026_C.wav
+TRIP_026,TRIP_026_R,repetition,Không bị vang chút nào? Thu bằng điện thoại mà sạch thế à?,Nhấn mạnh "Không bị vang", ngạc nhiên,TRIP_026_R.wav
+TRIP_027,TRIP_027_Q,question,Chiều thứ bảy cả nhóm hẹn nhau ở quán cà phê cũ nhé?,Lên nhẹ ngữ điệu hỏi ý kiến ở "nhé",TRIP_027_Q.wav
+TRIP_027,TRIP_027_C,confirmation,Chiều thứ bảy cả nhóm cứ đúng hai giờ có mặt ở quán cà phê cũ nhé.,Giọng chốt lịch chắc chắn, hạ nhẹ cuối câu,TRIP_027_C.wav
+TRIP_027,TRIP_027_R,repetition,Quán cũ á? Tưởng hôm nay quán đó sửa chữa rồi?,Vút cao ở "Quán cũ á", ngắt nhẹ rồi hỏi tiếp,TRIP_027_R.wav
+TRIP_028,TRIP_028_Q,question,Bạn có mang theo dây sạc máy tính dự phòng không?,Lên giọng ở "phòng không",TRIP_028_Q.wav
+TRIP_028,TRIP_028_C,confirmation,Mình có mang theo hẳn hai dây sạc máy tính dự phòng trong ba lô đây.,Khẳng định yên tâm, hạ nhẹ ở "lô đây",TRIP_028_C.wav
+TRIP_028,TRIP_028_R,repetition,Mang hẳn hai dây? Cẩn thận thế cơ à?,Đẩy cao F0 ở "Mang hẳn hai dây", giọng thán phục,TRIP_028_R.wav
+TRIP_029,TRIP_029_Q,question,Cổng dịch vụ web của hệ thống đang chạy ở số bảy tám sáu không phải không?,Lên giọng kiểm tra ở "phải không",TRIP_029_Q.wav
+TRIP_029,TRIP_029_C,confirmation,Cổng dịch vụ web hiện đang mở ổn định ở địa chỉ bảy tám sáu không rồi.,Hạ giọng đều đặn ở "không rồi",TRIP_029_C.wav
+TRIP_029,TRIP_029_R,repetition,Bảy tám sáu không? Sao nãy mình gõ mãi không vào được?,Nhấn vào dãy số "Bảy tám sáu không",TRIP_029_R.wav
+TRIP_030,TRIP_030_Q,question,Phần báo cáo lý thuyết về thanh điệu tiếng Việt đã viết xong hết chưa?,Lên giọng hỏi ở "hết chưa",TRIP_030_Q.wav
+TRIP_030,TRIP_030_C,confirmation,Phần báo cáo lý thuyết về thanh điệu tiếng Việt đã viết xong xuôi hết rồi.,Hạ thấp tự tin ở "hết rồi",TRIP_030_C.wav
+TRIP_030,TRIP_030_R,repetition,Viết xong hết rồi? Đỉnh thế bạn ơi!,Cao độ vút lên ở "Viết xong hết rồi", phấn khởi,TRIP_030_R.wav
+TRIP_031,TRIP_031_Q,question,Thư viện trường cuối tuần có mở cửa đến chín giờ tối không?,Lên giọng ở "tối không",TRIP_031_Q.wav
+TRIP_031,TRIP_031_C,confirmation,Thư viện trường cuối tuần chỉ mở cửa đến năm giờ chiều thôi.,Hạ giọng dứt khoát ở "chiều thôi",TRIP_031_C.wav
+TRIP_031,TRIP_031_R,repetition,Năm giờ chiều đã đóng cửa? Thế tối ngồi đâu học?,Nhấn mạnh "Năm giờ chiều", ngữ điệu hụt hẫng,TRIP_031_R.wav
+TRIP_032,TRIP_032_Q,question,Bộ lọc thông cao đã cắt hết tạp âm tần số thấp chưa?,Lên giọng kỹ thuật ở "thấp chưa",TRIP_032_Q.wav
+TRIP_032,TRIP_032_C,confirmation,Bộ lọc thông cao ở tám mươi héc đã cắt sạch nhiễu nền rồi.,Giọng khẳng định, hạ ở "nền rồi",TRIP_032_C.wav
+TRIP_032,TRIP_032_R,repetition,Tám mươi héc á? Có bị mất giọng trầm của nam không?,Đẩy F0 lên ở "Tám mươi héc á", giọng thắc mắc,TRIP_032_R.wav
+TRIP_033,TRIP_033_Q,question,Bạn đã kiểm tra lại bảng ma trận nhầm lẫn chưa?,Nâng nhẹ ở "lẫn chưa",TRIP_033_Q.wav
+TRIP_033,TRIP_033_C,confirmation,Mình đã kiểm tra kỹ bảng ma trận nhầm lẫn ngay sáng nay rồi.,Hạ giọng chắc chắn ở "nay rồi",TRIP_033_C.wav
+TRIP_033,TRIP_033_R,repetition,Ma trận nhầm lẫn? Câu nào hay bị đoán nhầm nhất thế?,Nhấn mạnh cụm "Ma trận nhầm lẫn",TRIP_033_R.wav
+TRIP_034,TRIP_034_Q,question,Hôm nay đường ra ga tàu có bị tắc xe giờ cao điểm không?,Lên giọng thăm dò ở "điểm không",TRIP_034_Q.wav
+TRIP_034,TRIP_034_C,confirmation,Hôm nay đường ra ga tàu rất thông thoáng và không bị tắc chút nào.,Hạ thấp nhẹ nhàng ở "chút nào",TRIP_034_C.wav
+TRIP_034,TRIP_034_R,repetition,Không bị tắc chút nào? Chắc do hôm nay trời mát đấy nhỉ?,Cao độ tăng ở "Không bị tắc chút nào",TRIP_034_R.wav
+TRIP_035,TRIP_035_Q,question,Bạn muốn nghe lại bản tổng hợp giọng nam hay giọng nữ trước?,Lên giọng lựa chọn ở "nữ trước",TRIP_035_Q.wav
+TRIP_035,TRIP_035_C,confirmation,Mình muốn nghe thử bản tổng hợp giọng nữ trước để đối chiếu.,Hạ giọng rõ ràng ở "đối chiếu",TRIP_035_C.wav
+TRIP_035,TRIP_035_R,repetition,Giọng nữ trước á? Được thôi để mình bấm phát ngay!,Nhấn cao ở "Giọng nữ trước á",TRIP_035_R.wav
+TRIP_036,TRIP_036_Q,question,Dữ liệu huấn luyện của chúng ta có bị lệch lớp nào không?,Lên giọng kiểm chứng ở "nào không",TRIP_036_Q.wav
+TRIP_036,TRIP_036_C,confirmation,Cả ba lớp câu hỏi xác nhận và nhắc lại đều cân bằng số lượng tuyệt đối.,Hạ giọng khẳng định ở "tuyệt đối",TRIP_036_C.wav
+TRIP_036,TRIP_036_R,repetition,Cân bằng tuyệt đối? Mỗi lớp bao nhiêu câu thế?,Nhấn mạnh "Cân bằng tuyệt đối",TRIP_036_R.wav
+TRIP_037,TRIP_037_Q,question,Máy tính của bạn chạy xong hàm trích xuất cao độ mất bao lâu?,Lên giọng tò mò ở "bao lâu",TRIP_037_Q.wav
+TRIP_037,TRIP_037_C,confirmation,Máy tính mình chạy xong toàn bộ chỉ mất chưa đầy mười giây thôi.,Giọng tự tin, hạ ở "giây thôi",TRIP_037_C.wav
+TRIP_037,TRIP_037_R,repetition,Chưa đầy mười giây? Sao máy mình chạy chậm thế nhỉ?,Cao độ vọt lên ở "Chưa đầy mười giây",TRIP_037_R.wav
+TRIP_038,TRIP_038_Q,question,Khoảng nghỉ giữa hai cụm từ trong câu nhắc lại để bảy mươi lăm mili giây đủ chưa?,Lên giọng ở "đủ chưa",TRIP_038_Q.wav
+TRIP_038,TRIP_038_C,confirmation,Khoảng nghỉ bảy mươi lăm mili giây là rất vừa vặn và tự nhiên rồi.,Hạ giọng chắc chắn ở "nhiên rồi",TRIP_038_C.wav
+TRIP_038,TRIP_038_R,repetition,Bảy mươi lăm mili giây? Ngắn thế mà nghe rõ ràng ghê!,Nhấn ở cụm số "Bảy mươi lăm mili giây",TRIP_038_R.wav
+TRIP_039,TRIP_039_Q,question,Chiều nay bạn có bận đi dạy thêm hay học bù môn nào không?,Lên giọng hỏi ở "nào không",TRIP_039_Q.wav
+TRIP_039,TRIP_039_C,confirmation,Chiều nay mình rảnh hoàn toàn và có thể ngồi ghép mã nguồn cùng nhóm.,Hạ giọng dứt khoát ở "cùng nhóm",TRIP_039_C.wav
+TRIP_039,TRIP_039_R,repetition,Rảnh hoàn toàn á? Tuyệt quá vậy qua phòng mình nhé!,Đẩy F0 cao ở "Rảnh hoàn toàn á", hào hứng,TRIP_039_R.wav
+TRIP_040,TRIP_040_Q,question,Kết quả điểm đánh giá tự nhiên MOS đã vượt qua mức bốn chấm không chưa?,Lên giọng kỳ vọng ở "không chưa",TRIP_040_Q.wav
+TRIP_040,TRIP_040_C,confirmation,Kết quả điểm đánh giá tự nhiên MOS đã đạt bốn chấm hai mươi rồi nhé.,Hạ nhẹ phấn khởi ở "rồi nhé",TRIP_040_C.wav
+TRIP_040,TRIP_040_R,repetition,Bốn chấm hai mươi? Gần bằng giọng thu âm thật luôn rồi à?,Cao độ nhấn mạnh con số "Bốn chấm hai mươi",TRIP_040_R.wav
+TRIP_041,TRIP_041_Q,question,Bạn đã cài đặt xong bộ công cụ căn chỉnh âm vị trên máy chưa?,Lên giọng ở "máy chưa",TRIP_041_Q.wav
+TRIP_041,TRIP_041_C,confirmation,Mình đã cài đặt xong xuôi toàn bộ môi trường chạy từ tối qua rồi.,Hạ dốc nhẹ ở "qua rồi",TRIP_041_C.wav
+TRIP_041,TRIP_041_R,repetition,Cài xong từ tối qua? Thế mà không báo để mình đỡ tìm!,Nhấn mạnh cụm "từ tối qua",TRIP_041_R.wav
+TRIP_042,TRIP_042_Q,question,Món bún chả ở đầu ngõ hôm nay có mở bán bình thường không?,Lên giọng ở "thường không",TRIP_042_Q.wav
+TRIP_042,TRIP_042_C,confirmation,Món bún chả đầu ngõ hôm nay mở bán từ sáng đến tận trưa đấy.,Hạ thấp ở "trưa đấy",TRIP_042_C.wav
+TRIP_042,TRIP_042_R,repetition,Mở bán lại rồi á? Mấy hôm trước thấy đóng cửa mà?,Vút cao ở "Mở bán lại rồi á",TRIP_042_R.wav
+TRIP_043,TRIP_043_Q,question,Tài liệu hướng dẫn thực hành môn xử lý ảnh thầy gửi ở đâu rồi nhỉ?,Lên nhẹ âm cuối "rồi nhỉ",TRIP_043_Q.wav
+TRIP_043,TRIP_043_C,confirmation,Tài liệu hướng dẫn thực hành thầy đăng ngay trên cổng học liệu trực tuyến đấy.,Hạ thấp rõ ràng ở "tuyến đấy",TRIP_043_C.wav
+TRIP_043,TRIP_043_R,repetition,Trên cổng học liệu? Sao mình tải lại trang mãi không thấy?,Nhấn vào "cổng học liệu", ngạc nhiên,TRIP_043_R.wav
+TRIP_044,TRIP_044_Q,question,Bạn có chắc chắn hàm mất mát thứ tự giúp mô hình hội tụ nhanh hơn không?,Lên giọng ở "hơn không",TRIP_044_Q.wav
+TRIP_044,TRIP_044_C,confirmation,Đúng rồi hàm mất mát thứ tự giúp giảm sai số cao độ rõ rệt qua từng vòng lặp.,Hạ giọng học thuật, dứt khoát ở "vòng lặp",TRIP_044_C.wav
+TRIP_044,TRIP_044_R,repetition,Giảm sai số rõ rệt? Vậy giữ nguyên thiết kế này luôn nhé?,Nhấn ở "Giảm sai số rõ rệt",TRIP_044_R.wav
+TRIP_045,TRIP_045_Q,question,Áo khoác màu xanh treo ở ghế là của bạn để quên đúng không?,Lên giọng ở "đúng không",TRIP_045_Q.wav
+TRIP_045,TRIP_045_C,confirmation,Đúng rồi áo khoác màu xanh đó là của mình để quên từ hôm qua đấy.,Hạ giọng ở "qua đấy",TRIP_045_C.wav
+TRIP_045,TRIP_045_R,repetition,Từ hôm qua á? May mà chưa ai dọn mất nhỉ!,Tăng cao độ ở "Từ hôm qua á",TRIP_045_R.wav
+TRIP_046,TRIP_046_Q,question,Cậu đã thử chạy giọng miền Nam để kiểm tra tính tổng quát chưa?,Lên giọng ở "quát chưa",TRIP_046_Q.wav
+TRIP_046,TRIP_046_C,confirmation,Mình đã chạy thử nghiệm trên cả giọng miền Bắc lẫn giọng miền Nam rồi.,Hạ thấp tự tin ở "Nam rồi",TRIP_046_C.wav
+TRIP_046,TRIP_046_R,repetition,Chạy được cả hai miền? Chất lượng nghe có đều nhau không?,Nhấn ở "cả hai miền", tò mò,TRIP_046_R.wav
+TRIP_047,TRIP_047_Q,question,Video quay màn hình demo đã xuất ra độ phân giải cao chưa bạn?,Lên giọng ở "chưa bạn",TRIP_047_Q.wav
+TRIP_047,TRIP_047_C,confirmation,Video quay màn hình demo đã xuất chuẩn nét và lồng tiếng rõ ràng rồi.,Hạ giọng ổn định ở "ràng rồi",TRIP_047_C.wav
+TRIP_047,TRIP_047_R,repetition,Lồng tiếng rồi á? Gửi vào nhóm kiểm duyệt luôn đi!,Nhấn mạnh "Lồng tiếng rồi á", phấn khởi,TRIP_047_R.wav
+TRIP_048,TRIP_048_Q,question,Vé xem phim suất bảy giờ tối nay còn ghế hàng giữa không?,Lên giọng hỏi ở "giữa không",TRIP_048_Q.wav
+TRIP_048,TRIP_048_C,confirmation,Suất bảy giờ tối nay vẫn còn đúng hai ghế đẹp ngay hàng giữa đấy.,Hạ nhẹ vui vẻ ở "giữa đấy",TRIP_048_C.wav
+TRIP_048,TRIP_048_R,repetition,Còn đúng hai ghế đẹp? Đặt luôn kẻo hết bây giờ!,Tăng cao độ ở "hai ghế đẹp",TRIP_048_R.wav
+TRIP_049,TRIP_049_Q,question,Số lượng cụm rời rạc mười lăm mức có đủ mịn để phân biệt ngữ điệu không?,Lên giọng ở "điệu không",TRIP_049_Q.wav
+TRIP_049,TRIP_049_C,confirmation,Mười lăm cụm rời rạc là con số tối ưu giúp cân bằng độ mịn và độ ổn định.,Hạ dốc tự tin ở "ổn định",TRIP_049_C.wav
+TRIP_049,TRIP_049_R,repetition,Mười lăm cụm là tối ưu? Không cần tăng lên ba mươi hai à?,Nhấn mạnh "Mười lăm cụm",TRIP_049_R.wav
+TRIP_050,TRIP_050_Q,question,Bạn định đi bộ về hay gọi xe công nghệ lúc trời tối thế này?,Lên nhẹ cuối câu "thế này",TRIP_050_Q.wav
+TRIP_050,TRIP_050_C,confirmation,Mình gọi xe công nghệ về thẳng nhà cho an toàn và nhanh chóng.,Hạ thấp ở "nhanh chóng",TRIP_050_C.wav
+TRIP_050,TRIP_050_R,repetition,Gọi xe rồi á? Thế đợi mình đi chung với!,Nhấn ở "Gọi xe rồi á", vội vã,TRIP_050_R.wav
+TRIP_051,TRIP_051_Q,question,Trong tập dữ liệu này có câu nào kết thúc bằng thanh nặng không?,Lên giọng nhấn ở "nặng không",TRIP_051_Q.wav
+TRIP_051,TRIP_051_C,confirmation,Tập dữ liệu đã bổ sung đầy đủ các câu kết thúc bằng cả sáu thanh điệu.,Hạ giọng chắc chắn ở "thanh điệu",TRIP_051_C.wav
+TRIP_051,TRIP_051_R,repetition,Đủ cả sáu thanh điệu? Vậy kiểm thử thanh ngã với thanh nặng xem sao!,Tăng F0 ở "Đủ cả sáu thanh điệu",TRIP_051_R.wav
+TRIP_052,TRIP_052_Q,question,Anh ấy hôm nay có ghé qua phòng thí nghiệm lấy đồ không?,Lên giọng nhẹ ở "đồ không",TRIP_052_Q.wav
+TRIP_052,TRIP_052_C,confirmation,Anh ấy vừa ghé phòng thí nghiệm lấy đồ cách đây mười phút rồi.,Hạ giọng ở "phút rồi",TRIP_052_C.wav
+TRIP_052,TRIP_052_R,repetition,Cách đây mười phút? Tiếc thế mình vừa ra ngoài xong!,Đẩy cao ở "mười phút", tiếc nuối,TRIP_052_R.wav
+TRIP_053,TRIP_053_Q,question,Bình nước nóng trong phòng làm việc đã bật sẵn chưa nhỉ?,Lên giọng hỏi ở "chưa nhỉ",TRIP_053_Q.wav
+TRIP_053,TRIP_053_C,confirmation,Bình nước nóng đã bật sẵn và vừa sôi xong luôn rồi nhé.,Hạ giọng thân thiện ở "rồi nhé",TRIP_053_C.wav
+TRIP_053,TRIP_053_R,repetition,Vừa sôi xong? Thế pha trà uống cho tỉnh táo đi!,Nhấn ở "Vừa sôi xong",TRIP_053_R.wav
+TRIP_054,TRIP_054_Q,question,Đoạn văn bản có dấu chấm hỏi ở cuối thì bộ phân loại tự nhận diện được à?,Lên giọng tò mò ở "được à",TRIP_054_Q.wav
+TRIP_054,TRIP_054_C,confirmation,Bộ phân loại dựa vào dấu câu và trợ từ tình thái để gợi ý chính xác ngay lập tức.,Hạ thấp ở "lập tức",TRIP_054_C.wav
+TRIP_054,TRIP_054_R,repetition,Chính xác ngay lập tức? Thử bỏ dấu câu xem nó có đoán đúng không?,Nhấn mạnh "ngay lập tức", thách thức,TRIP_054_R.wav
+TRIP_055,TRIP_055_Q,question,Mật khẩu mạng không dây của tầng bốn có đổi lại không bạn?,Lên giọng hỏi ở "không bạn",TRIP_055_Q.wav
+TRIP_055,TRIP_055_C,confirmation,Mật khẩu mạng tầng bốn vẫn giữ nguyên như cũ không thay đổi gì đâu.,Hạ giọng dứt khoát ở "gì đâu",TRIP_055_C.wav
+TRIP_055,TRIP_055_R,repetition,Vẫn giữ nguyên như cũ? Sao máy mình báo sai mật khẩu nhỉ?,Đẩy cao F0 ở "giữ nguyên như cũ",TRIP_055_R.wav
+TRIP_056,TRIP_056_Q,question,Thời gian phản hồi của hệ thống đã đạt tiêu chuẩn thời gian thực chưa?,Lên giọng ở "thực chưa",TRIP_056_Q.wav
+TRIP_056,TRIP_056_C,confirmation,Thời gian phản hồi thực tế luôn nhanh hơn độ dài âm thanh sinh ra rất nhiều.,Hạ thấp tự tin ở "rất nhiều",TRIP_056_C.wav
+TRIP_056,TRIP_056_R,repetition,Nhanh hơn độ dài âm thanh? Tức là chạy mượt trên máy thường luôn à?,Nhấn mạnh "độ dài âm thanh",TRIP_056_R.wav
+TRIP_057,TRIP_057_Q,question,Chiều nay bạn có ghé hiệu sách mua thêm giấy in báo cáo không?,Lên giọng ở "cáo không",TRIP_057_Q.wav
+TRIP_057,TRIP_057_C,confirmation,Chiều nay mình tiện đường ghé hiệu sách mua hai tập giấy in rồi về luôn.,Hạ giọng chắc chắn ở "về luôn",TRIP_057_C.wav
+TRIP_057,TRIP_057_R,repetition,Mua tận hai tập giấy? Báo cáo nhóm mình dày thế cơ à?,Cao độ vút lên ở "hai tập giấy",TRIP_057_R.wav
+TRIP_058,TRIP_058_Q,question,Đồ thị đường bao cao độ đã vẽ rõ được sự khác biệt giữa ba loại câu chưa?,Lên giọng kiểm tra ở "câu chưa",TRIP_058_Q.wav
+TRIP_058,TRIP_058_C,confirmation,Đồ thị đường bao cao độ thể hiện cực kỳ rõ ba đường phân tách riêng biệt.,Hạ thấp ở "riêng biệt",TRIP_058_C.wav
+TRIP_058,TRIP_058_R,repetition,Phân tách riêng biệt luôn? Cho mình lưu ảnh đó vào slide nhé!,Nhấn ở "riêng biệt luôn", hào hứng,TRIP_058_R.wav
+TRIP_059,TRIP_059_Q,question,Ngày mai cả lớp có được nghỉ tiết đầu như thông báo không?,Lên giọng dò hỏi ở "báo không",TRIP_059_Q.wav
+TRIP_059,TRIP_059_C,confirmation,Ngày mai cả lớp chắc chắn được nghỉ tiết đầu để chuẩn bị đồ án.,Hạ giọng rõ ở "đồ án",TRIP_059_C.wav
+TRIP_059,TRIP_059_R,repetition,Nghỉ tiết đầu thật á? Sướng thế đỡ phải dậy sớm!,Tăng cao độ ở "Nghỉ tiết đầu thật á",TRIP_059_R.wav
+TRIP_060,TRIP_060_Q,question,Mọi thứ cho buổi bảo vệ cuối kỳ đã chuẩn bị sẵn sàng hết chưa?,Lên giọng khích lệ ở "hết chưa",TRIP_060_Q.wav
+TRIP_060,TRIP_060_C,confirmation,Mọi thứ từ mã nguồn đến bài trình bày đều đã sẵn sàng hoàn hảo rồi.,Hạ giọng tự tin, quả quyết ở "hảo rồi",TRIP_060_C.wav
+TRIP_060,TRIP_060_R,repetition,Sẵn sàng hoàn hảo hết rồi? Vậy nhóm mình tự tin lên bảo vệ thôi!,Nhấn mạnh "Sẵn sàng hoàn hảo", phấn khởi,TRIP_060_R.wav

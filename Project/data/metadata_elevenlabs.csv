@@ -1,0 +1,163 @@
+﻿triplet_id,sentence_id,type,text,speaker_id,audio_file
+TRIP_001,el_nam_TRIP_001_C,confirmation,Tôi vừa nộp bài tập lớn môn xử lý tiếng nói rồi đấy.,el_nam,el_nam_TRIP_001_C.mp3
+TRIP_001,el_nam_TRIP_001_Q,question,Bạn vừa nộp bài tập lớn môn xử lý tiếng nói rồi à?,el_nam,el_nam_TRIP_001_Q.mp3
+TRIP_001,el_nam_TRIP_001_R,repetition,Bài tập lớn á? Nộp rồi cơ à?,el_nam,el_nam_TRIP_001_R.mp3
+TRIP_002,el_nam_TRIP_002_C,confirmation,Chiều nay nhóm mình họp lúc năm giờ nhé.,el_nam,el_nam_TRIP_002_C.mp3
+TRIP_002,el_nam_TRIP_002_Q,question,Chiều nay nhóm mình họp lúc năm giờ đúng không?,el_nam,el_nam_TRIP_002_Q.mp3
+TRIP_002,el_nam_TRIP_002_R,repetition,Năm giờ chiều? Sao họp muộn thế?,el_nam,el_nam_TRIP_002_R.mp3
+TRIP_003,el_nam_TRIP_003_C,confirmation,Mô hình huấn luyện đã chạy xong hết rồi bạn.,el_nam,el_nam_TRIP_003_C.mp3
+TRIP_003,el_nam_TRIP_003_Q,question,Mô hình huấn luyện đã chạy xong hết chưa bạn?,el_nam,el_nam_TRIP_003_Q.mp3
+TRIP_003,el_nam_TRIP_003_R,repetition,Chạy xong hết rồi? Nhanh thế á?,el_nam,el_nam_TRIP_003_R.mp3
+TRIP_004,el_nam_TRIP_004_C,confirmation,Thầy giáo đã gửi phản hồi về đề cương đồ án rồi.,el_nam,el_nam_TRIP_004_C.mp3
+TRIP_004,el_nam_TRIP_004_Q,question,Thầy giáo đã gửi phản hồi về đề cương đồ án rồi hả?,el_nam,el_nam_TRIP_004_Q.mp3
+TRIP_004,el_nam_TRIP_004_R,repetition,Thầy gửi phản hồi rồi? Đề cương qua chưa?,el_nam,el_nam_TRIP_004_R.mp3
+TRIP_005,el_nam_TRIP_005_C,confirmation,Tôi chắc chắn thuật toán FastSpeech hai tối ưu hơn nhiều.,el_nam,el_nam_TRIP_005_C.mp3
+TRIP_005,el_nam_TRIP_005_Q,question,Bạn có chắc thuật toán FastSpeech hai tối ưu hơn không?,el_nam,el_nam_TRIP_005_Q.mp3
+TRIP_005,el_nam_TRIP_005_R,repetition,FastSpeech hai á? Tối ưu hơn thật không?,el_nam,el_nam_TRIP_005_R.mp3
+TRIP_006,el_nam_TRIP_006_C,confirmation,Chúng ta cần thu âm thêm ba trăm câu nữa đấy.,el_nam,el_nam_TRIP_006_C.mp3
+TRIP_006,el_nam_TRIP_006_Q,question,Chúng ta cần thu âm thêm ba trăm câu nữa đúng chứ?,el_nam,el_nam_TRIP_006_Q.mp3
+TRIP_006,el_nam_TRIP_006_R,repetition,Ba trăm câu nữa? Nhiều thế cơ à?,el_nam,el_nam_TRIP_006_R.mp3
+TRIP_007,el_nam_TRIP_007_C,confirmation,File âm thanh này hoàn toàn không bị lẫn tiếng ồn.,el_nam,el_nam_TRIP_007_C.mp3
+TRIP_007,el_nam_TRIP_007_Q,question,File âm thanh này có bị lẫn tiếng ồn bên ngoài không?,el_nam,el_nam_TRIP_007_Q.mp3
+TRIP_007,el_nam_TRIP_007_R,repetition,Lẫn tiếng ồn á? Nghe lại xem nào?,el_nam,el_nam_TRIP_007_R.mp3
+TRIP_008,el_nam_TRIP_008_C,confirmation,Độ chính xác phân loại ngữ điệu đã đạt trên tám mươi phần trăm rồi.,el_nam,el_nam_TRIP_008_C.mp3
+TRIP_008,el_nam_TRIP_008_Q,question,Độ chính xác phân loại ngữ điệu đã đạt trên tám mươi phần trăm chưa?,el_nam,el_nam_TRIP_008_Q.mp3
+TRIP_008,el_nam_TRIP_008_R,repetition,Trên tám mươi phần trăm? Cao thế á?,el_nam,el_nam_TRIP_008_R.mp3
+TRIP_009,el_nam_TRIP_009_C,confirmation,Tôi muốn thử nghiệm với giọng đọc của người thứ hai ngay bây giờ.,el_nam,el_nam_TRIP_009_C.mp3
+TRIP_009,el_nam_TRIP_009_Q,question,Bạn có muốn thử nghiệm với giọng đọc của người thứ hai không?,el_nam,el_nam_TRIP_009_Q.mp3
+TRIP_009,el_nam_TRIP_009_R,repetition,Người thứ hai á? Giọng nam hay nữ?,el_nam,el_nam_TRIP_009_R.mp3
+TRIP_010,el_nam_TRIP_010_C,confirmation,Giao diện web demo đã hoàn thành chức năng phát âm thanh rồi nhé.,el_nam,el_nam_TRIP_010_C.mp3
+TRIP_010,el_nam_TRIP_010_Q,question,Giao diện web demo đã hoàn thành chức năng phát âm thanh chưa nhỉ?,el_nam,el_nam_TRIP_010_Q.mp3
+TRIP_010,el_nam_TRIP_010_R,repetition,Phát âm thanh được rồi à? Đâu xem thử nào?,el_nam,el_nam_TRIP_010_R.mp3
+TRIP_011,el_nam_TRIP_011_C,confirmation,Sáng mai mình chắc chắn đi thư viện sớm cùng bạn.,el_nam,el_nam_TRIP_011_C.mp3
+TRIP_011,el_nam_TRIP_011_Q,question,Sáng mai bạn có đi thư viện sớm với mình không?,el_nam,el_nam_TRIP_011_Q.mp3
+TRIP_011,el_nam_TRIP_011_R,repetition,Đi thư viện sớm? Mấy giờ mà sớm?,el_nam,el_nam_TRIP_011_R.mp3
+TRIP_012,el_nam_TRIP_012_C,confirmation,Mưa bên ngoài tạnh hẳn rồi cậu ạ.,el_nam,el_nam_TRIP_012_C.mp3
+TRIP_012,el_nam_TRIP_012_Q,question,Mưa bên ngoài đã tạnh hẳn chưa cậu?,el_nam,el_nam_TRIP_012_Q.mp3
+TRIP_012,el_nam_TRIP_012_R,repetition,Tạnh hẳn rồi á? Sao nãy còn to thế?,el_nam,el_nam_TRIP_012_R.mp3
+TRIP_013,el_nam_TRIP_013_C,confirmation,Đơn hàng sách chuyên ngành vừa giao tới ký túc xá xong.,el_nam,el_nam_TRIP_013_C.mp3
+TRIP_013,el_nam_TRIP_013_Q,question,Đơn hàng sách chuyên ngành đã giao tới ký túc xá chưa?,el_nam,el_nam_TRIP_013_Q.mp3
+TRIP_013,el_nam_TRIP_013_R,repetition,Giao tới ký túc xá? Ai nhận hộ thế?,el_nam,el_nam_TRIP_013_R.mp3
+TRIP_014,el_nam_TRIP_014_C,confirmation,Mình đã sao lưu toàn bộ mã nguồn lên kho lưu trữ rồi.,el_nam,el_nam_TRIP_014_C.mp3
+TRIP_014,el_nam_TRIP_014_Q,question,Bạn đã sao lưu toàn bộ mã nguồn lên kho lưu trữ chưa?,el_nam,el_nam_TRIP_014_Q.mp3
+TRIP_014,el_nam_TRIP_014_R,repetition,Sao lưu hết lên rồi? Có thiếu file nào không?,el_nam,el_nam_TRIP_014_R.mp3
+TRIP_015,el_nam_TRIP_015_C,confirmation,Hôm nay lớp thực hành chuyển sang phòng máy số ba đấy.,el_nam,el_nam_TRIP_015_C.mp3
+TRIP_015,el_nam_TRIP_015_Q,question,Hôm nay lớp thực hành chuyển sang phòng máy số ba phải không?,el_nam,el_nam_TRIP_015_Q.mp3
+TRIP_015,el_nam_TRIP_015_R,repetition,Phòng máy số ba? Không phải phòng cũ à?,el_nam,el_nam_TRIP_015_R.mp3
+TRIP_001,el_nu_TRIP_001_C,confirmation,Tôi vừa nộp bài tập lớn môn xử lý tiếng nói rồi đấy.,el_nu,el_nu_TRIP_001_C.mp3
+TRIP_001,el_nu_TRIP_001_Q,question,Bạn vừa nộp bài tập lớn môn xử lý tiếng nói rồi à?,el_nu,el_nu_TRIP_001_Q.mp3
+TRIP_001,el_nu_TRIP_001_R,repetition,Bài tập lớn á? Nộp rồi cơ à?,el_nu,el_nu_TRIP_001_R.mp3
+TRIP_002,el_nu_TRIP_002_C,confirmation,Chiều nay nhóm mình họp lúc năm giờ nhé.,el_nu,el_nu_TRIP_002_C.mp3
+TRIP_002,el_nu_TRIP_002_Q,question,Chiều nay nhóm mình họp lúc năm giờ đúng không?,el_nu,el_nu_TRIP_002_Q.mp3
+TRIP_002,el_nu_TRIP_002_R,repetition,Năm giờ chiều? Sao họp muộn thế?,el_nu,el_nu_TRIP_002_R.mp3
+TRIP_003,el_nu_TRIP_003_C,confirmation,Mô hình huấn luyện đã chạy xong hết rồi bạn.,el_nu,el_nu_TRIP_003_C.mp3
+TRIP_003,el_nu_TRIP_003_Q,question,Mô hình huấn luyện đã chạy xong hết chưa bạn?,el_nu,el_nu_TRIP_003_Q.mp3
+TRIP_003,el_nu_TRIP_003_R,repetition,Chạy xong hết rồi? Nhanh thế á?,el_nu,el_nu_TRIP_003_R.mp3
+TRIP_004,el_nu_TRIP_004_C,confirmation,Thầy giáo đã gửi phản hồi về đề cương đồ án rồi.,el_nu,el_nu_TRIP_004_C.mp3
+TRIP_004,el_nu_TRIP_004_Q,question,Thầy giáo đã gửi phản hồi về đề cương đồ án rồi hả?,el_nu,el_nu_TRIP_004_Q.mp3
+TRIP_004,el_nu_TRIP_004_R,repetition,Thầy gửi phản hồi rồi? Đề cương qua chưa?,el_nu,el_nu_TRIP_004_R.mp3
+TRIP_005,el_nu_TRIP_005_C,confirmation,Tôi chắc chắn thuật toán FastSpeech hai tối ưu hơn nhiều.,el_nu,el_nu_TRIP_005_C.mp3
+TRIP_005,el_nu_TRIP_005_Q,question,Bạn có chắc thuật toán FastSpeech hai tối ưu hơn không?,el_nu,el_nu_TRIP_005_Q.mp3
+TRIP_005,el_nu_TRIP_005_R,repetition,FastSpeech hai á? Tối ưu hơn thật không?,el_nu,el_nu_TRIP_005_R.mp3
+TRIP_006,el_nu_TRIP_006_C,confirmation,Chúng ta cần thu âm thêm ba trăm câu nữa đấy.,el_nu,el_nu_TRIP_006_C.mp3
+TRIP_006,el_nu_TRIP_006_Q,question,Chúng ta cần thu âm thêm ba trăm câu nữa đúng chứ?,el_nu,el_nu_TRIP_006_Q.mp3
+TRIP_006,el_nu_TRIP_006_R,repetition,Ba trăm câu nữa? Nhiều thế cơ à?,el_nu,el_nu_TRIP_006_R.mp3
+TRIP_007,el_nu_TRIP_007_C,confirmation,File âm thanh này hoàn toàn không bị lẫn tiếng ồn.,el_nu,el_nu_TRIP_007_C.mp3
+TRIP_007,el_nu_TRIP_007_Q,question,File âm thanh này có bị lẫn tiếng ồn bên ngoài không?,el_nu,el_nu_TRIP_007_Q.mp3
+TRIP_007,el_nu_TRIP_007_R,repetition,Lẫn tiếng ồn á? Nghe lại xem nào?,el_nu,el_nu_TRIP_007_R.mp3
+TRIP_008,el_nu_TRIP_008_C,confirmation,Độ chính xác phân loại ngữ điệu đã đạt trên tám mươi phần trăm rồi.,el_nu,el_nu_TRIP_008_C.mp3
+TRIP_008,el_nu_TRIP_008_Q,question,Độ chính xác phân loại ngữ điệu đã đạt trên tám mươi phần trăm chưa?,el_nu,el_nu_TRIP_008_Q.mp3
+TRIP_008,el_nu_TRIP_008_R,repetition,Trên tám mươi phần trăm? Cao thế á?,el_nu,el_nu_TRIP_008_R.mp3
+TRIP_009,el_nu_TRIP_009_C,confirmation,Tôi muốn thử nghiệm với giọng đọc của người thứ hai ngay bây giờ.,el_nu,el_nu_TRIP_009_C.mp3
+TRIP_009,el_nu_TRIP_009_Q,question,Bạn có muốn thử nghiệm với giọng đọc của người thứ hai không?,el_nu,el_nu_TRIP_009_Q.mp3
+TRIP_009,el_nu_TRIP_009_R,repetition,Người thứ hai á? Giọng nam hay nữ?,el_nu,el_nu_TRIP_009_R.mp3
+TRIP_010,el_nu_TRIP_010_C,confirmation,Giao diện web demo đã hoàn thành chức năng phát âm thanh rồi nhé.,el_nu,el_nu_TRIP_010_C.mp3
+TRIP_010,el_nu_TRIP_010_Q,question,Giao diện web demo đã hoàn thành chức năng phát âm thanh chưa nhỉ?,el_nu,el_nu_TRIP_010_Q.mp3
+TRIP_010,el_nu_TRIP_010_R,repetition,Phát âm thanh được rồi à? Đâu xem thử nào?,el_nu,el_nu_TRIP_010_R.mp3
+TRIP_011,el_nu_TRIP_011_C,confirmation,Sáng mai mình chắc chắn đi thư viện sớm cùng bạn.,el_nu,el_nu_TRIP_011_C.mp3
+TRIP_011,el_nu_TRIP_011_Q,question,Sáng mai bạn có đi thư viện sớm với mình không?,el_nu,el_nu_TRIP_011_Q.mp3
+TRIP_011,el_nu_TRIP_011_R,repetition,Đi thư viện sớm? Mấy giờ mà sớm?,el_nu,el_nu_TRIP_011_R.mp3
+TRIP_012,el_nu_TRIP_012_C,confirmation,Mưa bên ngoài tạnh hẳn rồi cậu ạ.,el_nu,el_nu_TRIP_012_C.mp3
+TRIP_012,el_nu_TRIP_012_Q,question,Mưa bên ngoài đã tạnh hẳn chưa cậu?,el_nu,el_nu_TRIP_012_Q.mp3
+TRIP_012,el_nu_TRIP_012_R,repetition,Tạnh hẳn rồi á? Sao nãy còn to thế?,el_nu,el_nu_TRIP_012_R.mp3
+TRIP_013,el_nu_TRIP_013_C,confirmation,Đơn hàng sách chuyên ngành vừa giao tới ký túc xá xong.,el_nu,el_nu_TRIP_013_C.mp3
+TRIP_013,el_nu_TRIP_013_Q,question,Đơn hàng sách chuyên ngành đã giao tới ký túc xá chưa?,el_nu,el_nu_TRIP_013_Q.mp3
+TRIP_013,el_nu_TRIP_013_R,repetition,Giao tới ký túc xá? Ai nhận hộ thế?,el_nu,el_nu_TRIP_013_R.mp3
+TRIP_014,el_nu_TRIP_014_C,confirmation,Mình đã sao lưu toàn bộ mã nguồn lên kho lưu trữ rồi.,el_nu,el_nu_TRIP_014_C.mp3
+TRIP_014,el_nu_TRIP_014_Q,question,Bạn đã sao lưu toàn bộ mã nguồn lên kho lưu trữ chưa?,el_nu,el_nu_TRIP_014_Q.mp3
+TRIP_014,el_nu_TRIP_014_R,repetition,Sao lưu hết lên rồi? Có thiếu file nào không?,el_nu,el_nu_TRIP_014_R.mp3
+TRIP_015,el_nu_TRIP_015_C,confirmation,Hôm nay lớp thực hành chuyển sang phòng máy số ba đấy.,el_nu,el_nu_TRIP_015_C.mp3
+TRIP_015,el_nu_TRIP_015_Q,question,Hôm nay lớp thực hành chuyển sang phòng máy số ba phải không?,el_nu,el_nu_TRIP_015_Q.mp3
+TRIP_015,el_nu_TRIP_015_R,repetition,Phòng máy số ba? Không phải phòng cũ à?,el_nu,el_nu_TRIP_015_R.mp3
+"TRIP_016","el_nam_TRIP_016_C","confirmation","Mình ăn tối no nê trước khi ngồi làm đồ án rồi.","el_nam","el_nam_TRIP_016_C.mp3"
+"TRIP_016","el_nam_TRIP_016_Q","question","Cậu đã ăn tối gì trước khi ngồi làm đồ án chưa?","el_nam","el_nam_TRIP_016_Q.mp3"
+"TRIP_017","el_nam_TRIP_017_C","confirmation","Tài khoản máy chủ GPU vẫn còn dư mười tiếng chạy nữa.","el_nam","el_nam_TRIP_017_C.mp3"
+"TRIP_017","el_nam_TRIP_017_Q","question","Tài khoản máy chủ GPU vẫn còn đủ giờ chạy chứ?","el_nam","el_nam_TRIP_017_Q.mp3"
+"TRIP_018","el_nam_TRIP_018_C","confirmation","Tuần sau lịch bảo vệ môn học đúng vào sáng thứ tư luôn.","el_nam","el_nam_TRIP_018_C.mp3"
+"TRIP_018","el_nam_TRIP_018_Q","question","Tuần sau lịch bảo vệ môn học rơi vào thứ tư đúng không?","el_nam","el_nam_TRIP_018_Q.mp3"
+"TRIP_019","el_nam_TRIP_019_C","confirmation","Mình thấy slide thuyết trình mới sửa nhìn rất ổn rồi đấy.","el_nam","el_nam_TRIP_019_C.mp3"
+"TRIP_019","el_nam_TRIP_019_Q","question","Bạn thấy slide thuyết trình mới sửa nhìn ổn hơn chưa?","el_nam","el_nam_TRIP_019_Q.mp3"
+"TRIP_020","el_nam_TRIP_020_C","confirmation","Đúng rồi ly cà phê đá ít đường là của mình đặt đấy.","el_nam","el_nam_TRIP_020_C.mp3"
+"TRIP_020","el_nam_TRIP_020_Q","question","Cà phê đá ít đường là ly của bạn đặt phải không?","el_nam","el_nam_TRIP_020_Q.mp3"
+"TRIP_021","el_nam_TRIP_021_Q","question","Micro thu âm này cần cắm nguồn phụ bốn mươi tám vôn à?","el_nam","el_nam_TRIP_021_Q.mp3"
+"TRIP_022","el_nam_TRIP_022_Q","question","Tàu điện trên cao hôm nay có chạy tăng cường buổi tối không?","el_nam","el_nam_TRIP_022_Q.mp3"
+"TRIP_023","el_nam_TRIP_023_Q","question","Phiếu khảo sát đánh giá chất lượng âm thanh đã gửi đủ hai mươi người chưa?","el_nam","el_nam_TRIP_023_Q.mp3"
+"TRIP_024","el_nam_TRIP_024_Q","question","Tần số lấy mẫu của tập dữ liệu gốc là hai mươi hai nghìn không trăm năm mươi héc à?","el_nam","el_nam_TRIP_024_Q.mp3"
+"TRIP_025","el_nam_TRIP_025_Q","question","Trong câu hỏi tiếng Việt thì cao độ cuối câu thường đi lên đúng không?","el_nam","el_nam_TRIP_025_Q.mp3"
+"TRIP_026","el_nam_TRIP_026_Q","question","Đoạn ghi âm ở phòng ngủ có bị vang nhiều quá không nhỉ?","el_nam","el_nam_TRIP_026_Q.mp3"
+"TRIP_027","el_nam_TRIP_027_Q","question","Chiều thứ bảy cả nhóm hẹn nhau ở quán cà phê cũ nhé?","el_nam","el_nam_TRIP_027_Q.mp3"
+"TRIP_016","el_nu_TRIP_016_C","confirmation","Mình ăn tối no nê trước khi ngồi làm đồ án rồi.","el_nu","el_nu_TRIP_016_C.mp3"
+"TRIP_016","el_nu_TRIP_016_Q","question","Cậu đã ăn tối gì trước khi ngồi làm đồ án chưa?","el_nu","el_nu_TRIP_016_Q.mp3"
+"TRIP_016","el_nu_TRIP_016_R","repetition","Chưa ăn tối á? Sao giờ này vẫn chưa ăn?","el_nu","el_nu_TRIP_016_R.mp3"
+"TRIP_017","el_nu_TRIP_017_C","confirmation","Tài khoản máy chủ GPU vẫn còn dư mười tiếng chạy nữa.","el_nu","el_nu_TRIP_017_C.mp3"
+"TRIP_017","el_nu_TRIP_017_Q","question","Tài khoản máy chủ GPU vẫn còn đủ giờ chạy chứ?","el_nu","el_nu_TRIP_017_Q.mp3"
+"TRIP_017","el_nu_TRIP_017_R","repetition","Còn dư mười tiếng? Tha hồ mà huấn luyện nhé?","el_nu","el_nu_TRIP_017_R.mp3"
+"TRIP_018","el_nu_TRIP_018_C","confirmation","Tuần sau lịch bảo vệ môn học đúng vào sáng thứ tư luôn.","el_nu","el_nu_TRIP_018_C.mp3"
+"TRIP_018","el_nu_TRIP_018_Q","question","Tuần sau lịch bảo vệ môn học rơi vào thứ tư đúng không?","el_nu","el_nu_TRIP_018_Q.mp3"
+"TRIP_018","el_nu_TRIP_018_R","repetition","Sáng thứ tư tuần sau? Gấp thế cơ à?","el_nu","el_nu_TRIP_018_R.mp3"
+"TRIP_019","el_nu_TRIP_019_C","confirmation","Mình thấy slide thuyết trình mới sửa nhìn rất ổn rồi đấy.","el_nu","el_nu_TRIP_019_C.mp3"
+"TRIP_019","el_nu_TRIP_019_Q","question","Bạn thấy slide thuyết trình mới sửa nhìn ổn hơn chưa?","el_nu","el_nu_TRIP_019_Q.mp3"
+"TRIP_019","el_nu_TRIP_019_R","repetition","Sửa lại rồi á? Gửi mình xem bản mới với?","el_nu","el_nu_TRIP_019_R.mp3"
+"TRIP_020","el_nu_TRIP_020_C","confirmation","Đúng rồi ly cà phê đá ít đường là của mình đặt đấy.","el_nu","el_nu_TRIP_020_C.mp3"
+"TRIP_020","el_nu_TRIP_020_Q","question","Cà phê đá ít đường là ly của bạn đặt phải không?","el_nu","el_nu_TRIP_020_Q.mp3"
+"TRIP_020","el_nu_TRIP_020_R","repetition","Ít đường á? Tưởng bạn uống sữa đặc cơ mà?","el_nu","el_nu_TRIP_020_R.mp3"
+"TRIP_021","el_nu_TRIP_021_C","confirmation","Micro thu âm này bắt buộc phải bật nguồn phụ mới chạy được.","el_nu","el_nu_TRIP_021_C.mp3"
+"TRIP_021","el_nu_TRIP_021_Q","question","Micro thu âm này cần cắm nguồn phụ bốn mươi tám vôn à?","el_nu","el_nu_TRIP_021_Q.mp3"
+"TRIP_021","el_nu_TRIP_021_R","repetition","Bốn mươi tám vôn á? Thế thảo nào nãy không lên tiếng?","el_nu","el_nu_TRIP_021_R.mp3"
+"TRIP_022","el_nu_TRIP_022_C","confirmation","Tàu điện trên cao hôm nay chạy tăng cường đến tận mười một giờ.","el_nu","el_nu_TRIP_022_C.mp3"
+"TRIP_022","el_nu_TRIP_022_Q","question","Tàu điện trên cao hôm nay có chạy tăng cường buổi tối không?","el_nu","el_nu_TRIP_022_Q.mp3"
+"TRIP_022","el_nu_TRIP_022_R","repetition","Đến mười một giờ đêm? Tiện thế cơ à?","el_nu","el_nu_TRIP_022_R.mp3"
+"TRIP_023","el_nu_TRIP_023_C","confirmation","Phiếu khảo sát đánh giá chất lượng âm thanh đã thu đủ hai mươi lăm người rồi.","el_nu","el_nu_TRIP_023_C.mp3"
+"TRIP_023","el_nu_TRIP_023_Q","question","Phiếu khảo sát đánh giá chất lượng âm thanh đã gửi đủ hai mươi người chưa?","el_nu","el_nu_TRIP_023_Q.mp3"
+"TRIP_023","el_nu_TRIP_023_R","repetition","Hai mươi lăm người? Đủ dữ liệu làm biểu đồ rồi đấy!","el_nu","el_nu_TRIP_023_R.mp3"
+"TRIP_024","el_nu_TRIP_024_C","confirmation","Toàn bộ dữ liệu âm thanh được chuẩn hóa về hai mươi hai nghìn không trăm năm mươi héc rồi.","el_nu","el_nu_TRIP_024_C.mp3"
+"TRIP_024","el_nu_TRIP_024_Q","question","Tần số lấy mẫu của tập dữ liệu gốc là hai mươi hai nghìn không trăm năm mươi héc à?","el_nu","el_nu_TRIP_024_Q.mp3"
+"TRIP_024","el_nu_TRIP_024_R","repetition","Hai mươi hai nghìn héc? Không dùng bốn mươi bốn nghìn à?","el_nu","el_nu_TRIP_024_R.mp3"
+"TRIP_025","el_nu_TRIP_025_C","confirmation","Trong câu xác nhận tiếng Việt thì cao độ cuối câu luôn đi xuống dứt khoát.","el_nu","el_nu_TRIP_025_C.mp3"
+"TRIP_025","el_nu_TRIP_025_Q","question","Trong câu hỏi tiếng Việt thì cao độ cuối câu thường đi lên đúng không?","el_nu","el_nu_TRIP_025_Q.mp3"
+"TRIP_025","el_nu_TRIP_025_R","repetition","Đi lên ở cuối câu? Thế còn câu có thanh nặng thì sao?","el_nu","el_nu_TRIP_025_R.mp3"
+"TRIP_026","el_nu_TRIP_026_C","confirmation","Đoạn ghi âm trong phòng kín này nghe rất sạch và không bị vang đâu.","el_nu","el_nu_TRIP_026_C.mp3"
+"TRIP_026","el_nu_TRIP_026_Q","question","Đoạn ghi âm ở phòng ngủ có bị vang nhiều quá không nhỉ?","el_nu","el_nu_TRIP_026_Q.mp3"
+"TRIP_026","el_nu_TRIP_026_R","repetition","Không bị vang chút nào? Thu bằng điện thoại mà sạch thế à?","el_nu","el_nu_TRIP_026_R.mp3"
+"TRIP_027","el_nu_TRIP_027_C","confirmation","Chiều thứ bảy cả nhóm cứ đúng hai giờ có mặt ở quán cà phê cũ nhé.","el_nu","el_nu_TRIP_027_C.mp3"
+"TRIP_027","el_nu_TRIP_027_Q","question","Chiều thứ bảy cả nhóm hẹn nhau ở quán cà phê cũ nhé?","el_nu","el_nu_TRIP_027_Q.mp3"
+"TRIP_027","el_nu_TRIP_027_R","repetition","Quán cũ á? Tưởng hôm nay quán đó sửa chữa rồi?","el_nu","el_nu_TRIP_027_R.mp3"
+"TRIP_016","el_nam_TRIP_016_R","repetition","Chưa ăn tối á? Sao giờ này vẫn chưa ăn?","el_nam","el_nam_TRIP_016_R.mp3"
+"TRIP_017","el_nam_TRIP_017_R","repetition","Còn dư mười tiếng? Tha hồ mà huấn luyện nhé?","el_nam","el_nam_TRIP_017_R.mp3"
+"TRIP_018","el_nam_TRIP_018_R","repetition","Sáng thứ tư tuần sau? Gấp thế cơ à?","el_nam","el_nam_TRIP_018_R.mp3"
+"TRIP_019","el_nam_TRIP_019_R","repetition","Sửa lại rồi á? Gửi mình xem bản mới với?","el_nam","el_nam_TRIP_019_R.mp3"
+"TRIP_020","el_nam_TRIP_020_R","repetition","Ít đường á? Tưởng bạn uống sữa đặc cơ mà?","el_nam","el_nam_TRIP_020_R.mp3"
+"TRIP_021","el_nam_TRIP_021_C","confirmation","Micro thu âm này bắt buộc phải bật nguồn phụ mới chạy được.","el_nam","el_nam_TRIP_021_C.mp3"
+"TRIP_021","el_nam_TRIP_021_R","repetition","Bốn mươi tám vôn á? Thế thảo nào nãy không lên tiếng?","el_nam","el_nam_TRIP_021_R.mp3"
+"TRIP_022","el_nam_TRIP_022_C","confirmation","Tàu điện trên cao hôm nay chạy tăng cường đến tận mười một giờ.","el_nam","el_nam_TRIP_022_C.mp3"
+"TRIP_022","el_nam_TRIP_022_R","repetition","Đến mười một giờ đêm? Tiện thế cơ à?","el_nam","el_nam_TRIP_022_R.mp3"
+"TRIP_023","el_nam_TRIP_023_C","confirmation","Phiếu khảo sát đánh giá chất lượng âm thanh đã thu đủ hai mươi lăm người rồi.","el_nam","el_nam_TRIP_023_C.mp3"
+"TRIP_023","el_nam_TRIP_023_R","repetition","Hai mươi lăm người? Đủ dữ liệu làm biểu đồ rồi đấy!","el_nam","el_nam_TRIP_023_R.mp3"
+"TRIP_024","el_nam_TRIP_024_C","confirmation","Toàn bộ dữ liệu âm thanh được chuẩn hóa về hai mươi hai nghìn không trăm năm mươi héc rồi.","el_nam","el_nam_TRIP_024_C.mp3"
+"TRIP_024","el_nam_TRIP_024_R","repetition","Hai mươi hai nghìn héc? Không dùng bốn mươi bốn nghìn à?","el_nam","el_nam_TRIP_024_R.mp3"
+"TRIP_025","el_nam_TRIP_025_C","confirmation","Trong câu xác nhận tiếng Việt thì cao độ cuối câu luôn đi xuống dứt khoát.","el_nam","el_nam_TRIP_025_C.mp3"
+"TRIP_025","el_nam_TRIP_025_R","repetition","Đi lên ở cuối câu? Thế còn câu có thanh nặng thì sao?","el_nam","el_nam_TRIP_025_R.mp3"
+"TRIP_026","el_nam_TRIP_026_C","confirmation","Đoạn ghi âm trong phòng kín này nghe rất sạch và không bị vang đâu.","el_nam","el_nam_TRIP_026_C.mp3"
+"TRIP_026","el_nam_TRIP_026_R","repetition","Không bị vang chút nào? Thu bằng điện thoại mà sạch thế à?","el_nam","el_nam_TRIP_026_R.mp3"
+"TRIP_027","el_nam_TRIP_027_C","confirmation","Chiều thứ bảy cả nhóm cứ đúng hai giờ có mặt ở quán cà phê cũ nhé.","el_nam","el_nam_TRIP_027_C.mp3"
+"TRIP_027","el_nam_TRIP_027_R","repetition","Quán cũ á? Tưởng hôm nay quán đó sửa chữa rồi?","el_nam","el_nam_TRIP_027_R.mp3"

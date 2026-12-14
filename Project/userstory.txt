@@ -1,0 +1,1 @@
+as a <actor> I want to <action> so that <constraints>

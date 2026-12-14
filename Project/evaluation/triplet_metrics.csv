@@ -1,0 +1,21 @@
+sentence_id,text,act,duration_sec,dsp_rtf,mean_f0_hz,head_f0_hz,tail_f0_hz,range_f0_hz,delta_head_hz,delta_tail_hz
+EVAL_01,Hôm nay bạn đi học về rồi à,neutral,1.845,0.0004,216.39,232.56,191.97,103.57,0.0,0.0
+EVAL_01,Hôm nay bạn đi học về rồi à,question,1.834,0.1441,231.26,232.56,234.43,103.57,0.0,42.46
+EVAL_01,Hôm nay bạn đi học về rồi à,confirmation,1.773,0.0074,211.47,231.94,173.61,109.95,-0.62,-18.37
+EVAL_01,Hôm nay bạn đi học về rồi à,repetition,2.004,0.021,245.46,279.4,208.17,141.84,46.84,16.19
+EVAL_02,Chiều nay nhóm mình họp lúc năm giờ,neutral,2.03,0.0004,236.77,240.61,218.02,203.91,0.0,0.0
+EVAL_02,Chiều nay nhóm mình họp lúc năm giờ,question,2.001,0.0082,245.06,239.54,251.06,186.91,-1.07,33.05
+EVAL_02,Chiều nay nhóm mình họp lúc năm giờ,confirmation,1.95,0.01,227.79,238.16,197.1,209.77,-2.45,-20.92
+EVAL_02,Chiều nay nhóm mình họp lúc năm giờ,repetition,2.246,0.0151,269.18,288.82,248.63,201.13,48.21,30.61
+EVAL_03,Anh vừa gửi báo cáo môn xử lý tiếng nói rồi,neutral,2.727,0.0003,242.35,231.43,245.66,169.54,0.0,0.0
+EVAL_03,Anh vừa gửi báo cáo môn xử lý tiếng nói rồi,question,2.699,0.007,249.1,231.43,267.94,195.51,0.0,22.29
+EVAL_03,Anh vừa gửi báo cáo môn xử lý tiếng nói rồi,confirmation,2.63,0.0066,231.65,230.94,212.57,173.48,-0.48,-33.08
+EVAL_03,Anh vừa gửi báo cáo môn xử lý tiếng nói rồi,repetition,2.934,0.0136,277.28,286.74,263.79,208.52,55.32,18.13
+EVAL_04,Độ chính xác đạt trên tám mươi phần trăm,neutral,2.193,0.0004,243.21,256.02,224.44,203.76,0.0,0.0
+EVAL_04,Độ chính xác đạt trên tám mươi phần trăm,question,2.162,0.0068,253.13,257.0,258.19,203.76,0.98,33.75
+EVAL_04,Độ chính xác đạt trên tám mươi phần trăm,confirmation,2.118,0.007,237.83,258.94,211.48,213.44,2.92,-12.96
+EVAL_04,Độ chính xác đạt trên tám mươi phần trăm,repetition,2.398,0.0213,279.65,323.66,249.83,258.61,67.64,25.39
+EVAL_05,Thầy giáo đã gửi phản hồi về đề cương đồ án,neutral,2.657,0.0003,218.43,219.5,229.93,173.51,0.0,0.0
+EVAL_05,Thầy giáo đã gửi phản hồi về đề cương đồ án,question,2.629,0.0069,230.48,219.58,265.39,201.01,0.08,35.47
+EVAL_05,Thầy giáo đã gửi phản hồi về đề cương đồ án,confirmation,2.565,0.0091,208.45,219.58,195.45,147.36,0.08,-34.48
+EVAL_05,Thầy giáo đã gửi phản hồi về đề cương đồ án,repetition,2.859,0.014,249.52,285.63,245.1,192.54,66.13,15.18
