@@ -20,14 +20,18 @@ import uuid
 import glob
 import asyncio
 import tempfile
+import threading
 import numpy as np
 import librosa
 import librosa.display
 import soundfile as sf
+import parselmouth
+from parselmouth.praat import call
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import edge_tts
+from gtts import gTTS
 import torch
 import gradio as gr
 
@@ -97,9 +101,17 @@ def predict_neural_prosody(text: str, act_key: str):
     return {"phonemes": phs, "f0": f0_clean, "dur": dur_clean}
 
 VOICE_MAP = {
-    "Nữ (Hoài My - Chuẩn Bắc)": "vi-VN-HoaiMyNeural",
-    "Nam (Nam Minh - Chuẩn Bắc)": "vi-VN-NamMinhNeural",
+    "Nam (Hải Đăng - Chuẩn Bắc ⭐)": "vieneu:Hải Đăng",
+    "Nam (Phạm Tuyên - Chuẩn Bắc)": "vieneu:Phạm Tuyên",
+    "Nam (Quốc Tuấn - Chuẩn Bắc)": "vieneu:Quốc Tuấn",
+    "Nam (Minh Đức - Bắc, Tin tức)": "vieneu:Minh Đức",
+    "Nữ (Ngọc Huyền - Chuẩn Bắc ⭐)": "vieneu:Ngọc Huyền",
+    "Nữ (Trúc Ly - Chuẩn Bắc)": "vieneu:Trúc Ly",
+    "Nữ (Google TTS - Chuẩn Bắc)": "gtts:vi",
+    "Nam (Nam Minh - Miền Nam)": "vi-VN-NamMinhNeural",
+    "Nữ (Hoài My - Miền Nam)": "vi-VN-HoaiMyNeural",
 }
+DEFAULT_VOICE_KEY = next(iter(VOICE_MAP.keys()))
 
 SENTENCE_TYPE_CHOICES = [
     "⚪ Trung tính / Gốc (Neutral Baseline)",
@@ -185,6 +197,61 @@ def smooth_crossfade(seg_a: np.ndarray, seg_b: np.ndarray, sr: int, fade_ms: int
     return np.concatenate([out_a, seg_b[cross_len:]])
 
 
+def _cosine_ease(x: float) -> float:
+    """Nội suy đường cong cosine mượt trên đoạn [0, 1]."""
+    x_clamped = min(1.0, max(0.0, float(x)))
+    return 0.5 * (1.0 - np.cos(np.pi * x_clamped))
+
+
+def _apply_td_psola(
+    y: np.ndarray,
+    sr: int,
+    pitch_shift_fn,
+    duration_points: list[tuple[float, float]],
+) -> np.ndarray:
+    """
+    Biến đổi ngữ điệu bằng Praat TD-PSOLA (Time-Domain Pitch-Synchronous Overlap-Add)
+    trong một lượt duy nhất, tránh hiện tượng méo pha / loãng âm cuối câu của Phase Vocoder.
+    """
+    dur = len(y) / float(sr)
+    if dur < 0.12:
+        return y.copy()
+
+    snd = parselmouth.Sound(y.astype(np.float64), sampling_frequency=float(sr))
+    manip = call(snd, "To Manipulation", 0.01, 55.0, 500.0)
+    pitch_tier = call(manip, "Extract pitch tier")
+    dur_tier = call(manip, "Extract duration tier")
+
+    n_pts = int(call(pitch_tier, "Get number of points"))
+    if n_pts > 0:
+        new_pts = []
+        for i in range(1, n_pts + 1):
+            t_val = float(call(pitch_tier, "Get time from index", i))
+            f0_hz = float(call(pitch_tier, "Get value at index", i))
+            st_shift = float(pitch_shift_fn(t_val, dur))
+            target_f0 = f0_hz * (2.0 ** (st_shift / 12.0))
+            target_f0 = min(550.0, max(50.0, target_f0))
+            new_pts.append((t_val, target_f0))
+
+        call(pitch_tier, "Remove points between", 0.0, dur + 1.0)
+        for t_val, target_f0 in new_pts:
+            call(pitch_tier, "Add point", t_val, target_f0)
+        call([manip, pitch_tier], "Replace pitch tier")
+
+    if duration_points:
+        call(dur_tier, "Remove points between", 0.0, dur + 1.0)
+        for t_val, factor in sorted(duration_points, key=lambda p: p[0]):
+            t_clamped = min(max(0.0, float(t_val)), dur)
+            call(dur_tier, "Add point", t_clamped, float(max(0.4, min(2.2, factor))))
+        call([manip, dur_tier], "Replace duration tier")
+
+    resynth = call(manip, "Get resynthesis (overlap-add)")
+    y_out = np.asarray(resynth.values[0], dtype=np.float32)
+    if y_out.size == 0:
+        return y.copy()
+    return y_out
+
+
 def apply_prosody_transformation(
     y: np.ndarray,
     sr: int,
@@ -194,11 +261,11 @@ def apply_prosody_transformation(
     pitch_range_scale: float = 1.0
 ):
     """
-    Biến đổi ngữ điệu theo ranh giới âm học tự nhiên (Acoustic Boundary Snapping):
-    - neutral: Giữ nguyên bản gốc chuẩn hóa.
-    - question: Nâng cao độ tăng tiến ở phần cuối câu (+1.5 -> +3.3 semitones), kéo dài âm cuối.
-    - confirmation: Hạ dốc cao độ ở đuôi câu (-2.2 semitones), nhịp điệu dứt khoát gọn gàng.
-    - repetition: Nhấn cao độ trọng tâm đầu câu (+3.6 semitones), ngắt nghỉ vi mô 75ms, phần sau nâng nhẹ.
+    Biến đổi ngữ điệu bằng Praat TD-PSOLA kết hợp Acoustic Boundary Snapping:
+    - neutral: Giữ nguyên bản gốc chuẩn hóa (chỉ dùng TD-PSOLA nếu có chỉnh slider thủ công).
+    - question: Nâng cao độ tăng tiến mượt theo đường cong cosine ở phần cuối câu (+2.6 st), không làm nhòe/loãng âm đuôi.
+    - confirmation: Hạ dốc cao độ dứt khoát ở đuôi câu (-2.0 st), nhịp điệu gọn gàng.
+    - repetition: Nhấn cao độ trọng tâm đầu câu (+2.6 st), ngắt nghỉ vi mô 65ms, phần sau nâng nhẹ (+1.0 st).
     Trả về: (y_transformed, split_times_sec)
     """
     y_clean = trim_and_pad_audio(y, sr)
@@ -206,70 +273,105 @@ def apply_prosody_transformation(
     if total_len == 0:
         return y_clean, []
 
+    dur = total_len / float(sr)
+    inv_speed = 1.0 / max(0.5, float(speed_scale))
     split_times = []
 
     if sentence_type == "question":
-        # Tìm ranh giới cụm cuối câu (~70%)
         split_pt = find_acoustic_split_point(y_clean, sr, target_ratio=0.70, search_window_ratio=0.10)
-        body = y_clean[:split_pt]
         tail = y_clean[split_pt:]
+        sub_pt = find_acoustic_split_point(tail, sr, target_ratio=0.45, search_window_ratio=0.15) if len(tail) > int(sr * 0.25) else int(len(tail) * 0.5)
+        t_split = split_pt / float(sr)
+        t_ramp_start = max(0.0, t_split - 0.06)
+        t_peak = min(dur, (split_pt + sub_pt) / float(sr) + 0.06)
 
-        # Chia tiếp phần đuôi thành chuyển tiếp và âm tiết cuối để nâng F0 mượt theo bậc dốc
-        if len(tail) > int(sr * 0.25):
-            sub_pt = find_acoustic_split_point(tail, sr, target_ratio=0.45, search_window_ratio=0.15)
-            tail_mid = librosa.effects.pitch_shift(tail[:sub_pt], sr=sr, n_steps=1.5 * pitch_range_scale)
-            tail_end = librosa.effects.pitch_shift(tail[sub_pt:], sr=sr, n_steps=3.3 * pitch_range_scale)
-            tail_end = librosa.effects.time_stretch(tail_end, rate=0.90)
-            tail_proc = smooth_crossfade(tail_mid, tail_end, sr, fade_ms=30)
-        else:
-            tail_proc = librosa.effects.pitch_shift(tail, sr=sr, n_steps=3.0 * pitch_range_scale)
-            tail_proc = librosa.effects.time_stretch(tail_proc, rate=0.90)
+        def _q_shift(t_val: float, _d: float) -> float:
+            if t_val <= t_ramp_start:
+                return manual_pitch_shift
+            span = max(0.08, t_peak - t_ramp_start)
+            alpha = _cosine_ease((t_val - t_ramp_start) / span)
+            return manual_pitch_shift + (2.6 * pitch_range_scale) * alpha
 
-        split_times.append(len(body) / sr)
-        transformed = smooth_crossfade(body, tail_proc, sr, fade_ms=35)
+        t_pad_guard = max(t_split + 0.03, dur - 0.045)
+        dur_pts = [
+            (0.0, inv_speed),
+            (t_split, inv_speed),
+            (min(dur, t_split + 0.025), 1.05 * inv_speed),
+            (min(dur, t_pad_guard), 1.05 * inv_speed),
+            (dur, inv_speed),
+        ]
+        transformed = _apply_td_psola(y_clean, sr, _q_shift, dur_pts)
+        split_times.append(t_split * inv_speed)
 
     elif sentence_type == "confirmation":
-        # Tìm ranh giới phần kết câu (~74%)
-        split_pt = find_acoustic_split_point(y_clean, sr, target_ratio=0.74, search_window_ratio=0.10)
-        body = y_clean[:split_pt]
-        tail = y_clean[split_pt:]
+        split_pt = find_acoustic_split_point(y_clean, sr, target_ratio=0.72, search_window_ratio=0.10)
+        t_split = split_pt / float(sr)
+        t_ramp_start = max(0.0, t_split - 0.06)
+        t_end_target = min(dur, max(t_ramp_start + 0.10, dur - 0.06))
 
-        # Hạ dốc cao độ dứt khoát và nén gọn thời lượng phần đuôi
-        tail_shifted = librosa.effects.pitch_shift(tail, sr=sr, n_steps=-2.3 * pitch_range_scale)
-        tail_stretched = librosa.effects.time_stretch(tail_shifted, rate=1.08)
+        def _c_shift(t_val: float, _d: float) -> float:
+            if t_val <= t_ramp_start:
+                return manual_pitch_shift
+            span = max(0.08, t_end_target - t_ramp_start)
+            alpha = _cosine_ease((t_val - t_ramp_start) / span)
+            return manual_pitch_shift + (-2.0 * pitch_range_scale) * alpha
 
-        split_times.append(len(body) / sr)
-        transformed = smooth_crossfade(body, tail_stretched, sr, fade_ms=35)
+        dur_pts = [
+            (0.0, inv_speed),
+            (t_split, inv_speed),
+            (min(dur, t_split + 0.02), 0.95 * inv_speed),
+            (dur, 0.95 * inv_speed),
+        ]
+        transformed = _apply_td_psola(y_clean, sr, _c_shift, dur_pts)
+        split_times.append(t_split * inv_speed)
 
     elif sentence_type == "repetition":
-        # Tìm ranh giới cụm từ khóa trọng tâm ở đầu câu (~40%)
         split_pt = find_acoustic_split_point(y_clean, sr, target_ratio=0.40, search_window_ratio=0.12)
-        focus = y_clean[:split_pt]
-        rest = y_clean[split_pt:]
+        t_split = split_pt / float(sr)
+        t_trans_a = max(0.02, t_split - 0.035)
+        t_trans_b = min(dur, t_split + 0.035)
 
-        # Đẩy cao độ trọng âm (Focal Pitch Accent) & giãn thời lượng từ khóa
-        focus_shifted = librosa.effects.pitch_shift(focus, sr=sr, n_steps=3.6 * pitch_range_scale)
-        focus_stretched = librosa.effects.time_stretch(focus_shifted, rate=0.88)
+        def _r_shift(t_val: float, _d: float) -> float:
+            hi = 2.6 * pitch_range_scale
+            lo = 1.0 * pitch_range_scale
+            if t_val <= t_trans_a:
+                return manual_pitch_shift + hi
+            if t_val >= t_trans_b:
+                return manual_pitch_shift + lo
+            alpha = _cosine_ease((t_val - t_trans_a) / max(1e-4, t_trans_b - t_trans_a))
+            return manual_pitch_shift + hi + (lo - hi) * alpha
 
-        # Khoảng nghỉ vi mô (75ms) tạo nhịp nhấn ngạc nhiên / kiểm chứng
-        pause = np.zeros(int(sr * 0.075))
+        focus_factor = 1.06
+        dur_pts = [
+            (0.0, focus_factor * inv_speed),
+            (max(0.0, t_split - 0.01), focus_factor * inv_speed),
+            (min(dur, t_split + 0.02), inv_speed),
+            (dur, inv_speed),
+        ]
+        psola_out = _apply_td_psola(y_clean, sr, _r_shift, dur_pts)
 
-        # Phần sau nâng nhẹ cao độ thể hiện sắc thái hỏi lại
-        rest_shifted = librosa.effects.pitch_shift(rest, sr=sr, n_steps=1.3 * pitch_range_scale)
-
-        split_times.append(len(focus_stretched) / sr)
-        transformed = np.concatenate([focus_stretched, pause, rest_shifted])
+        # Chèn khoảng nghỉ vi mô 65ms tại ranh giới sau khi resynth
+        out_split_idx = min(max(int(round(t_split * focus_factor * inv_speed * sr)), 1), len(psola_out) - 1)
+        seg_a = psola_out[:out_split_idx].copy()
+        seg_b = psola_out[out_split_idx:].copy()
+        fade_n = min(int(sr * 0.006), len(seg_a) // 4, len(seg_b) // 4)
+        if fade_n > 1:
+            seg_a[-fade_n:] *= np.linspace(1.0, 0.0, fade_n, dtype=np.float32)
+            seg_b[:fade_n] *= np.linspace(0.0, 1.0, fade_n, dtype=np.float32)
+        pause = np.zeros(int(sr * 0.065), dtype=np.float32)
+        transformed = np.concatenate([seg_a, pause, seg_b])
+        split_times.append(out_split_idx / float(sr))
 
     else:
-        transformed = y_clean.copy()
-
-    # Áp dụng can thiệp thủ công từ thanh trượt
-    if manual_pitch_shift != 0.0:
-        transformed = librosa.effects.pitch_shift(transformed, sr=sr, n_steps=manual_pitch_shift)
-
-    if speed_scale != 1.0:
-        transformed = librosa.effects.time_stretch(transformed, rate=speed_scale)
-        split_times = [t / speed_scale for t in split_times]
+        if manual_pitch_shift != 0.0 or speed_scale != 1.0:
+            transformed = _apply_td_psola(
+                y_clean,
+                sr,
+                lambda _t, _d: manual_pitch_shift,
+                [(0.0, inv_speed), (dur, inv_speed)],
+            )
+        else:
+            transformed = y_clean.copy()
 
     # Chuẩn hóa biên độ -3 dBFS
     peak = np.max(np.abs(transformed))
@@ -471,41 +573,99 @@ def generate_triplet_comparison_plot(variants: dict) -> str:
     return plot_path
 
 
+_BASE_TTS_CACHE: dict[tuple[str, str, int], np.ndarray] = {}
+_VIENEU_ENGINE = None
+_VIENEU_LOCK = threading.RLock()
+
+
+def _get_vieneu_engine():
+    """Khởi tạo và cache engine VieNeu-TTS v3 Turbo (ONNX CPU) dùng chung giữa các request."""
+    global _VIENEU_ENGINE
+    if _VIENEU_ENGINE is not None:
+        return _VIENEU_ENGINE
+    with _VIENEU_LOCK:
+        if _VIENEU_ENGINE is None:
+            from vieneu import Vieneu
+            _VIENEU_ENGINE = Vieneu()
+        return _VIENEU_ENGINE
+
+
+def _synthesize_vieneu_sync(text: str, preset_name: str, sr: int = 22050) -> np.ndarray:
+    """Tổng hợp audio bằng VieNeu-TTS (48kHz chuẩn Bắc), chống clipping và resample về sr."""
+    engine = _get_vieneu_engine()
+    with _VIENEU_LOCK:
+        voice_data = engine.get_preset_voice(preset_name)
+        audio = engine.infer(text=text, voice=voice_data)
+        src_sr = int(getattr(engine, "sample_rate", 48000))
+
+    y = np.asarray(audio, dtype=np.float32).reshape(-1)
+    if y.size == 0:
+        raise RuntimeError(f"VieNeu-TTS không trả về dữ liệu âm thanh cho giọng {preset_name}")
+
+    peak = float(np.max(np.abs(y)))
+    if peak > 0.95:
+        y = y * (0.95 / peak)
+
+    if src_sr != sr:
+        y = librosa.resample(y, orig_sr=src_sr, target_sr=sr)
+    return y.astype(np.float32)
+
+
 async def fetch_base_tts_audio(text: str, voice_id: str, sr: int = 22050) -> np.ndarray:
-    """Gọi Edge-TTS với retry an toàn (kèm fallback bỏ dấu cuối hoặc dùng giọng nữ hạ pitch -6 st)."""
+    """Tổng hợp giọng nền từ VieNeu-TTS (chuẩn Bắc), gTTS (Nữ Bắc) hoặc Edge-TTS (NamMinh/HoaiMy miền Nam)."""
+    clean_text = text.strip()
+    cache_key = (voice_id, clean_text, sr)
+    if cache_key in _BASE_TTS_CACHE:
+        return _BASE_TTS_CACHE[cache_key].copy()
+
+    def _cache_return(y_arr: np.ndarray) -> np.ndarray:
+        if len(_BASE_TTS_CACHE) >= 32:
+            oldest_key = next(iter(_BASE_TTS_CACHE))
+            _BASE_TTS_CACHE.pop(oldest_key, None)
+        _BASE_TTS_CACHE[cache_key] = y_arr
+        return y_arr.copy()
+
+    if voice_id.startswith("vieneu:"):
+        preset_name = voice_id.split(":", 1)[1].strip()
+        y = await asyncio.to_thread(_synthesize_vieneu_sync, clean_text, preset_name, sr)
+        return _cache_return(y)
+
     temp_mp3 = os.path.join(tempfile.gettempdir(), f"raw_{uuid.uuid4().hex[:8]}.mp3")
     last_err = None
-    clean_text = text.strip()
     alt_text = clean_text.rstrip(".!?") or clean_text
 
     try:
-        candidates = [(voice_id, clean_text), (voice_id, alt_text), (voice_id, clean_text)]
+        if voice_id.startswith("gtts:"):
+            lang_code = voice_id.split(":", 1)[1] or "vi"
+            for attempt in range(3):
+                try:
+                    await asyncio.to_thread(lambda: gTTS(text=clean_text, lang=lang_code).save(temp_mp3))
+                    if os.path.exists(temp_mp3) and os.path.getsize(temp_mp3) > 100:
+                        y, _ = librosa.load(temp_mp3, sr=sr, mono=True)
+                        return _cache_return(y)
+                except Exception as e:
+                    last_err = e
+                    await asyncio.sleep(0.8 * (attempt + 1))
+            raise RuntimeError(f"Không nhận được âm thanh từ Google TTS ({lang_code}): {last_err}")
+
+        candidates = [
+            (voice_id, clean_text),
+            (voice_id, alt_text),
+            (voice_id, clean_text),
+            (voice_id, f"{alt_text}."),
+        ]
         for attempt, (vid, txt) in enumerate(candidates):
             try:
-                communicate = edge_tts.Communicate(txt, vid)
+                communicate = edge_tts.Communicate(txt, vid, connect_timeout=15, receive_timeout=45)
                 await communicate.save(temp_mp3)
                 if os.path.exists(temp_mp3) and os.path.getsize(temp_mp3) > 100:
                     y, _ = librosa.load(temp_mp3, sr=sr, mono=True)
-                    return y
+                    return _cache_return(y)
             except Exception as e:
                 last_err = e
-                await asyncio.sleep(1.0 * (attempt + 1))
+                await asyncio.sleep(0.8 * (attempt + 1))
 
-        # Fallback sang giọng HoaiMyNeural (hạ -6 st nếu yêu cầu giọng Nam)
-        for attempt, txt in enumerate([clean_text, alt_text]):
-            try:
-                communicate = edge_tts.Communicate(txt, "vi-VN-HoaiMyNeural")
-                await communicate.save(temp_mp3)
-                if os.path.exists(temp_mp3) and os.path.getsize(temp_mp3) > 100:
-                    y, _ = librosa.load(temp_mp3, sr=sr, mono=True)
-                    if voice_id != "vi-VN-HoaiMyNeural":
-                        y = librosa.effects.pitch_shift(y, sr=sr, n_steps=-6.0)
-                    return y
-            except Exception as e:
-                last_err = e
-                await asyncio.sleep(1.2)
-
-        raise RuntimeError(f"Không nhận được âm thanh từ TTS engine: {last_err}")
+        raise RuntimeError(f"Không nhận được âm thanh từ giọng {voice_id}: {last_err}")
     finally:
         if os.path.exists(temp_mp3):
             try:
@@ -749,7 +909,7 @@ def create_demo():
                         voice_dropdown = gr.Dropdown(
                             label="🗣️ Giọng đọc nền tảng:",
                             choices=list(VOICE_MAP.keys()),
-                            value="Nữ (Hoài My - Chuẩn Bắc)"
+                            value=DEFAULT_VOICE_KEY
                         )
 
                         with gr.Accordion("⚙️ Thanh điều khiển ngữ điệu nâng cao (Controllable Prosody Sliders)", open=False):
@@ -821,7 +981,7 @@ def create_demo():
                         triplet_voice = gr.Dropdown(
                             label="🗣️ Giọng đọc:",
                             choices=list(VOICE_MAP.keys()),
-                            value="Nữ (Hoài My - Chuẩn Bắc)"
+                            value=DEFAULT_VOICE_KEY
                         )
                     with gr.Column(scale=3):
                         triplet_range = gr.Slider(

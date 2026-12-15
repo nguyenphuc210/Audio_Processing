@@ -1,0 +1,19 @@
+HƯỚNG DẪN NGHE KHẢO SÁT NGỮ ĐIỆU TIẾNG VIỆT (BLIND TEST)
+======================================================
+
+Cảm ơn bạn đã hỗ trợ đánh giá cho đồ án môn Xử lý Âm thanh và Tiếng nói!
+
+1. Cách thực hiện:
+   - Mở thư mục `audio/` và nghe lần lượt 15 file từ SAMPLE_01.wav đến SAMPLE_15.wav (nên đeo tai nghe).
+   - Mở file `blind_sheet_for_listeners.csv` (bằng Excel hoặc Google Sheets) và điền 4 cột trống:
+     * listener_name          : Tên hoặc viết tắt của bạn (ví dụ: Minh, Lan...).
+     * perceived_act          : Ngữ điệu bạn CẢM NHẬN ĐƯỢC từ giọng đọc (chỉ điền đúng 1 trong 3 từ):
+         - question      (Câu hỏi: cảm giác lên giọng ở cuối câu, hỏi kiểm chứng)
+         - confirmation  (Câu xác nhận: hạ giọng dứt khoát ở cuối câu, khẳng định chắc chắn)
+         - repetition    (Câu nhắc lại: đẩy cao giọng nhấn mạnh ở cụm đầu câu, có ngắt nhịp nhẹ giữa câu)
+     * mos_naturalness_1_to_5 : Độ tự nhiên của giọng & ngữ điệu (1 = rất máy móc ... 5 = rất tự nhiên như người thật).
+     * mos_clarity_1_to_5     : Độ rõ chữ, sạch tiếng (1 = mờ/rè ... 5 = rất rõ ràng, sắc nét).
+
+2. Lưu ý:
+   - Hãy chấm hoàn toàn dựa trên NGỮ ĐIỆU (lên/xuống giọng, nhấn nhá) bạn nghe được.
+   - Sau khi điền xong 15 dòng, lưu file CSV và gửi lại cho chủ nhóm để tổng hợp.

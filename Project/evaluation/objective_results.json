@@ -1,18 +1,18 @@
 {
   "num_sentences": 5,
-  "dsp_mean_rtf": 0.015,
+  "dsp_mean_rtf": 0.0767,
   "acoustic_separation": {
     "question": {
-      "mean_delta_head_hz": -0.0,
-      "mean_delta_tail_hz": 33.4
+      "mean_delta_head_hz": -2.62,
+      "mean_delta_tail_hz": 16.81
     },
     "confirmation": {
-      "mean_delta_head_hz": -0.11,
-      "mean_delta_tail_hz": -23.96
+      "mean_delta_head_hz": -2.5,
+      "mean_delta_tail_hz": -7.65
     },
     "repetition": {
-      "mean_delta_head_hz": 56.83,
-      "mean_delta_tail_hz": 21.1
+      "mean_delta_head_hz": 26.74,
+      "mean_delta_tail_hz": 9.71
     }
   },
   "neural_prosody_predictor": {

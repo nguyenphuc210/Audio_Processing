@@ -206,7 +206,7 @@ def evaluate_neural_predictor(ckpt_path: str, csv_path: str, real_dataset_path: 
     }
 
 
-async def run_triplet_acoustic_eval(num_sentences: int = 5):
+async def run_triplet_acoustic_eval(num_sentences: int = 5, force_regen: bool = False):
     """Chạy đánh giá định lượng trên N bộ ba câu tổng hợp và xuất biểu đồ báo cáo."""
     os.makedirs(EVAL_DIR, exist_ok=True)
     os.makedirs(FIG_DIR, exist_ok=True)
@@ -225,15 +225,15 @@ async def run_triplet_acoustic_eval(num_sentences: int = 5):
 
     records = []
     survey_rows = []
-    rng = np.random.default_rng(42)
 
-    print(f"[*] Chạy đánh giá âm học trên {len(test_sentences)} câu (x4 chế độ = {len(test_sentences)*4} mẫu)...")
+    print(f"[*] Chạy đánh giá âm học ({voice_id} + TD-PSOLA) trên {len(test_sentences)} câu (x4 chế độ = {len(test_sentences)*4} mẫu)...")
     for sid, text in test_sentences:
         cached_neutral = os.path.join(AUDIO_EVAL_DIR, f"{sid}_neutral.wav")
-        if os.path.exists(cached_neutral) and os.path.getsize(cached_neutral) > 1000:
+        if not force_regen and os.path.exists(cached_neutral) and os.path.getsize(cached_neutral) > 1000:
             y_raw, _ = librosa.load(cached_neutral, sr=sr, mono=True)
         else:
-            await asyncio.sleep(1.0)
+            if not voice_id.startswith("vieneu:"):
+                await asyncio.sleep(1.0)
             y_raw = await fetch_base_tts_audio(text, voice_id, sr=sr)
         base_m = extract_f0_and_metrics(trim_and_pad_audio(y_raw, sr), sr)
         base_stats = (base_m["mu_log"], base_m["sigma_log"])
@@ -473,22 +473,24 @@ def analyze_survey_responses(survey_csv: str):
     print(f"[*] Đã phân tích {len(valid_rows)} lượt nghe | Accuracy={total_acc:.1f}% | Lưu biểu đồ: {fig3_path}")
 
 
-async def generate_heldout_test_synth(manifest_csv: str, out_dir: str):
+async def generate_heldout_test_synth(manifest_csv: str, out_dir: str, force_regen: bool = False):
     """Sinh các file WAV tổng hợp cùng tên với tập test giữ lại (held-out test) để đối chiếu reference_compare."""
     os.makedirs(out_dir, exist_ok=True)
-    voice_ids = list(VOICE_MAP.values())  # 0: HoaiMy (Nữ), 1: NamMinh (Nam)
+    male_voice = VOICE_MAP.get("Nam (Hải Đăng - Chuẩn Bắc ⭐)", list(VOICE_MAP.values())[0])
+    female_voice = VOICE_MAP.get("Nữ (Ngọc Huyền - Chuẩn Bắc ⭐)", next((v for k, v in VOICE_MAP.items() if k.startswith("Nữ")), list(VOICE_MAP.values())[0]))
     with open(manifest_csv, "r", encoding="utf-8-sig") as f:
         test_rows = [r for r in csv.DictReader(f) if r.get("split") == "test"]
 
-    print(f"[*] Tổng hợp {len(test_rows)} file test giữ lại để đối chiếu với audio thật...")
+    print(f"[*] Tổng hợp {len(test_rows)} file test giữ lại ({male_voice} / {female_voice} + TD-PSOLA) để đối chiếu với audio thật...")
     sr = 22050
     for r in test_rows:
         sid = r["sentence_id"].strip()
         out_path = os.path.join(out_dir, f"{sid}.wav")
-        if os.path.exists(out_path) and os.path.getsize(out_path) > 1000:
+        if not force_regen and os.path.exists(out_path) and os.path.getsize(out_path) > 1000:
             continue
-        voice_id = voice_ids[1] if r["speaker_id"].strip() == "el_nam" else voice_ids[0]
-        await asyncio.sleep(1.2)
+        voice_id = male_voice if r["speaker_id"].strip() == "el_nam" else female_voice
+        if not voice_id.startswith("vieneu:"):
+            await asyncio.sleep(1.0)
         try:
             y_raw = await fetch_base_tts_audio(r["text"], voice_id, sr=sr)
             y_out, _ = apply_prosody_transformation(y_raw, sr, sentence_type=r["type"].strip().lower())
@@ -504,15 +506,16 @@ def main():
     parser.add_argument("--ref_dir", type=str, default=os.path.join(BASE_DIR, "data", "wavs_clean"), help="Thư mục audio gốc (reference_compare)")
     parser.add_argument("--syn_dir", type=str, default=os.path.join(EVAL_DIR, "test_ref_synth"), help="Thư mục audio tổng hợp")
     parser.add_argument("--generate_test_synth", action="store_true", help="Tự động tổng hợp 24 câu held-out test trùng tên để đối chiếu")
+    parser.add_argument("--force", action="store_true", help="Tạo lại toàn bộ audio mẫu kể cả khi đã tồn tại file cache")
     parser.add_argument("--survey_csv", type=str, default=os.path.join(EVAL_DIR, "survey_listening_sheet.csv"), help="File CSV phản hồi khảo sát")
     args = parser.parse_args()
 
     if args.mode == "triplet_acoustics":
-        asyncio.run(run_triplet_acoustic_eval(num_sentences=args.num_sentences))
+        asyncio.run(run_triplet_acoustic_eval(num_sentences=args.num_sentences, force_regen=args.force))
     elif args.mode == "reference_compare":
         if args.generate_test_synth:
             manifest_csv = os.path.join(BASE_DIR, "data", "dataset_manifest.csv")
-            asyncio.run(generate_heldout_test_synth(manifest_csv, args.syn_dir))
+            asyncio.run(generate_heldout_test_synth(manifest_csv, args.syn_dir, force_regen=args.force))
 
         if not os.path.exists(args.ref_dir) or not os.path.exists(args.syn_dir):
             print("[!] Cần có đủ cả --ref_dir và --syn_dir chứa các file .wav trùng tên để đối chiếu.")

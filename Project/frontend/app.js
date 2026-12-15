@@ -141,6 +141,23 @@ async function checkApiHealth() {
     textEl.textContent = data.neural_prosody_predictor_loaded
       ? "API Sẵn sàng • PyTorch Predictor ON"
       : "API Sẵn sàng (DSP Mode)";
+
+    if (Array.isArray(data.available_voices) && data.available_voices.length > 0) {
+      ["singleVoice", "tripletVoice"].forEach((selId) => {
+        const sel = document.getElementById(selId);
+        const prev = sel.value;
+        sel.innerHTML = "";
+        data.available_voices.forEach((v) => {
+          const opt = document.createElement("option");
+          opt.value = String(v.id);
+          opt.textContent = v.label;
+          sel.appendChild(opt);
+        });
+        if ([...sel.options].some((o) => o.value === prev)) {
+          sel.value = prev;
+        }
+      });
+    }
   } catch (err) {
     badge.className = "status-pill status-offline";
     textEl.textContent = "Chưa kết nối Backend";

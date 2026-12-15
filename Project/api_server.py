@@ -73,7 +73,7 @@ class ClassifyResponse(BaseModel):
 class TTSRequest(BaseModel):
     text: str = Field(..., min_length=1, description="Nội dung câu tiếng Việt.")
     sentence_type: SentenceTypeLiteral = Field(default="question", description="Ngữ cảnh: auto, neutral, question, confirmation, repetition")
-    speaker_id: int = Field(default=0, ge=0, le=1, description="0: Nữ (Hoài My), 1: Nam (Nam Minh)")
+    speaker_id: int = Field(default=0, ge=0, le=20, description="ID giọng đọc trả về từ /health (0..8)")
     speed: float = Field(default=1.0, ge=0.7, le=1.3, description="Tốc độ đọc")
     pitch_shift: float = Field(default=0.0, ge=-6.0, le=6.0, description="Dịch chuyển cao độ thủ công (semitones)")
     pitch_range: float = Field(default=1.0, ge=0.5, le=1.5, description="Cường độ biến thiên ngữ điệu")
@@ -82,7 +82,7 @@ class TTSRequest(BaseModel):
 
 class TripletTTSRequest(BaseModel):
     text: str = Field(..., min_length=1, description="Nội dung câu văn bản cần đối chiếu 4 chế độ ngữ điệu.")
-    speaker_id: int = Field(default=0, ge=0, le=1, description="0: Nữ (Hoài My), 1: Nam (Nam Minh)")
+    speaker_id: int = Field(default=0, ge=0, le=20, description="ID giọng đọc trả về từ /health (0..8)")
     speed: float = Field(default=1.0, ge=0.7, le=1.3, description="Tốc độ đọc")
     pitch_range: float = Field(default=1.0, ge=0.5, le=1.5, description="Cường độ biến thiên ngữ điệu")
     return_base64: bool = Field(default=True, description="Trả về chuỗi WAV mã hóa Base64 cho từng biến thể")
