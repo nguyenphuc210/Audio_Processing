@@ -32,6 +32,7 @@ from app_demo import (
     VOICE_MAP,
     fetch_base_tts_audio,
     apply_prosody_transformation,
+    apply_predictor_driven_td_psola,
     extract_f0_and_metrics,
     trim_and_pad_audio,
     auto_detect_dialogue_act,
@@ -58,6 +59,7 @@ app.add_middleware(
 )
 
 SentenceTypeLiteral = Literal["auto", "neutral", "question", "confirmation", "repetition"]
+ProsodyModeLiteral = Literal["rule_based", "predictor_driven"]
 
 
 class ClassifyRequest(BaseModel):
@@ -73,7 +75,8 @@ class ClassifyResponse(BaseModel):
 class TTSRequest(BaseModel):
     text: str = Field(..., min_length=1, description="Nội dung câu tiếng Việt.")
     sentence_type: SentenceTypeLiteral = Field(default="question", description="Ngữ cảnh: auto, neutral, question, confirmation, repetition")
-    speaker_id: int = Field(default=0, ge=0, le=20, description="ID giọng đọc trả về từ /health (0..8)")
+    speaker_id: int = Field(default=0, ge=0, le=8, description="ID giọng đọc trả về từ /health (0..8)")
+    prosody_mode: ProsodyModeLiteral = Field(default="rule_based", description="Chế độ điều biến: rule_based hoặc predictor_driven")
     speed: float = Field(default=1.0, ge=0.7, le=1.3, description="Tốc độ đọc")
     pitch_shift: float = Field(default=0.0, ge=-6.0, le=6.0, description="Dịch chuyển cao độ thủ công (semitones)")
     pitch_range: float = Field(default=1.0, ge=0.5, le=1.5, description="Cường độ biến thiên ngữ điệu")
@@ -82,7 +85,8 @@ class TTSRequest(BaseModel):
 
 class TripletTTSRequest(BaseModel):
     text: str = Field(..., min_length=1, description="Nội dung câu văn bản cần đối chiếu 4 chế độ ngữ điệu.")
-    speaker_id: int = Field(default=0, ge=0, le=20, description="ID giọng đọc trả về từ /health (0..8)")
+    speaker_id: int = Field(default=0, ge=0, le=8, description="ID giọng đọc trả về từ /health (0..8)")
+    prosody_mode: ProsodyModeLiteral = Field(default="rule_based", description="Chế độ điều biến: rule_based hoặc predictor_driven")
     speed: float = Field(default=1.0, ge=0.7, le=1.3, description="Tốc độ đọc")
     pitch_range: float = Field(default=1.0, ge=0.5, le=1.5, description="Cường độ biến thiên ngữ điệu")
     return_base64: bool = Field(default=True, description="Trả về chuỗi WAV mã hóa Base64 cho từng biến thể")
@@ -177,15 +181,29 @@ async def synthesize_tts(req: TTSRequest):
     base_metrics = extract_f0_and_metrics(trim_and_pad_audio(y_raw, sr), sr)
     base_stats = (base_metrics["mu_log"], base_metrics["sigma_log"])
 
-    y_out, split_times = apply_prosody_transformation(
-        y_raw, sr,
-        sentence_type=act_type,
-        manual_pitch_shift=req.pitch_shift,
-        speed_scale=req.speed,
-        pitch_range_scale=req.pitch_range,
-    )
+    effective_mode = req.prosody_mode
+    if req.prosody_mode == "predictor_driven":
+        if get_neural_prosody_predictor() is None:
+            effective_mode = "rule_based"
+        y_out, split_times = apply_predictor_driven_td_psola(
+            y_raw, sr,
+            text=req.text,
+            sentence_type=act_type,
+            voice_id=voice_id,
+            manual_pitch_shift=req.pitch_shift,
+            speed_scale=req.speed,
+            pitch_range_scale=req.pitch_range,
+        )
+    else:
+        y_out, split_times = apply_prosody_transformation(
+            y_raw, sr,
+            sentence_type=act_type,
+            manual_pitch_shift=req.pitch_shift,
+            speed_scale=req.speed,
+            pitch_range_scale=req.pitch_range,
+        )
     metrics = extract_f0_and_metrics(y_out, sr, base_stats=base_stats)
-    neural_pred = predict_neural_prosody(req.text, act_type)
+    neural_pred = predict_neural_prosody(req.text, act_type, voice_id=voice_id)
 
     cleanup_old_outputs()
     filename = f"api_{act_type}_{uuid.uuid4().hex[:6]}.wav"
@@ -199,6 +217,8 @@ async def synthesize_tts(req: TTSRequest):
     return {
         "text": req.text,
         "sentence_type": act_type,
+        "prosody_mode": req.prosody_mode,
+        "effective_prosody_mode": effective_mode,
         "voice_id": voice_id,
         "sample_rate": sr,
         "duration_sec": round(metrics["duration"], 3),
@@ -242,13 +262,24 @@ async def synthesize_tts_triplet(req: TripletTTSRequest):
     cleanup_old_outputs()
     variants = {}
     for act in ["neutral", "question", "confirmation", "repetition"]:
-        y_out, _ = apply_prosody_transformation(
-            y_raw, sr,
-            sentence_type=act,
-            manual_pitch_shift=0.0,
-            speed_scale=req.speed,
-            pitch_range_scale=req.pitch_range,
-        )
+        if req.prosody_mode == "predictor_driven" and act != "neutral":
+            y_out, _ = apply_predictor_driven_td_psola(
+                y_raw, sr,
+                text=req.text,
+                sentence_type=act,
+                voice_id=voice_id,
+                manual_pitch_shift=0.0,
+                speed_scale=req.speed,
+                pitch_range_scale=req.pitch_range,
+            )
+        else:
+            y_out, _ = apply_prosody_transformation(
+                y_raw, sr,
+                sentence_type=act,
+                manual_pitch_shift=0.0,
+                speed_scale=req.speed,
+                pitch_range_scale=req.pitch_range,
+            )
         m = extract_f0_and_metrics(y_out, sr, base_stats=base_stats)
         filename = f"api_triplet_{act}_{uuid.uuid4().hex[:6]}.wav"
         out_path = os.path.join(OUTPUT_DIR, filename)
@@ -265,7 +296,7 @@ async def synthesize_tts_triplet(req: TripletTTSRequest):
                 "acoustic_f0_tokens_15": m["tokens_f0"],
             },
             "f0_contour": _build_f0_contour_payload(m, num_bins=50),
-            "neural_prosody_prediction": predict_neural_prosody(req.text, act) if act != "neutral" else None,
+            "neural_prosody_prediction": predict_neural_prosody(req.text, act, voice_id=voice_id) if act != "neutral" else None,
             "wav_filename": filename,
             "audio_base64": _encode_wav_base64(y_out, sr) if req.return_base64 else None,
         }

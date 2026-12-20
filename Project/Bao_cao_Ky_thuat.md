@@ -22,7 +22,7 @@ Báo cáo này trình bày toàn bộ quá trình nghiên cứu, thiết kế, c
 
 ### 1.1. Đặt vấn đề: Tại sao thực hiện đề tài?
 
-1. **Hạn chế của TTS đọc tin tức (Neutral/Broadcast TTS):** Các hệ thống TTS phổ thông thường tối ưu cho văn bản đọc tin tức nên tạo ra đường cong cao độ ($F_0$) và nhịp điệu trung bình. Khi đưa vào hội thoại, giọng đọc trở nên đơn điệu, không phân biệt được câu hỏi tu từ/nghi vấn với câu khẳng định hay câu nhắc lại.
+1. **Hạn chế của TTS đọc tin tức (Neutral/Broadcast TTS) & Ánh xạ nhiều–nhiều trong hội thoại:** Các hệ thống TTS phổ thông thường tối ưu cho văn bản đọc tin tức nên tạo ra đường cong cao độ ($F_0$) và nhịp điệu trung bình. Theo Huang, Acero & Hon (*Spoken Language Processing*, Mục 14.3.7 tr. 695 & Mục 17.2.2 tr. 843–844), mối quan hệ giữa hình thức câu chữ (*linguistic form*) và hành vi giao tiếp (*Dialog/Speech Act*) là **ánh xạ nhiều–nhiều (many-to-many mapping)**: cùng một câu chữ có thể đảm nhiệm chức năng hỏi kiểm chứng, xác nhận hay nhắc lại trong tiến trình **Grounding** (thiết lập nền hiểu chung giữa các bên hội thoại). Nếu TTS thiếu ngữ điệu giao tiếp (*Communicative Prosody*, Mục 17.1.3 tr. 840), giọng đọc sẽ trở nên đơn điệu và dễ gây hiểu nhầm ý định giao tiếp.
 2. **Thách thức đặc thù của tiếng Việt (Ngôn ngữ thanh điệu):** Khác với tiếng Anh, mỗi âm tiết tiếng Việt mang sẵn 1 trong **6 thanh điệu** (*ngang, huyền, sắc, hỏi, ngã, nặng*) quyết định hình dạng đường cong $F_0$ nội tại. Nếu thay đổi cao độ thô bạo hoặc cắt ghép sai ranh giới âm tiết sẽ làm biến dạng thanh điệu (ví dụ chữ *"giờ"* thanh huyền bị kéo thành *"giớ"* thanh sắc) hoặc gây méo tiếng.
 3. **Nhu cầu trực quan hóa và kiểm soát được ngữ điệu:** Người dùng và nhà nghiên cứu cần một công cụ vừa cho phép **so sánh trực tiếp** cùng một câu ở các ngữ cảnh hội thoại khác nhau, vừa cho phép **kiểm soát** trực quan các tham số âm học (cao độ, tốc độ, biên độ ngữ điệu).
 
@@ -35,13 +35,12 @@ Báo cáo này trình bày toàn bộ quá trình nghiên cứu, thiết kế, c
    - **Năng lượng ngắn hạn RMS (Root Mean Square Energy):** dò cực tiểu năng lượng (*RMS valley*) để xác định ranh giới tự nhiên giữa các âm tiết/cụm từ (*Acoustic Boundary Snapping*), tránh cắt ngang nguyên âm.
    - **Phổ Mel-Spectrogram & chuẩn hóa mức biên độ (`-3 dBFS`).**
 2. **Biến đổi ngữ điệu miền thời gian TD-PSOLA (Time-Domain Pitch-Synchronous Overlap-Add):**
-   - Thay vì biến đổi cao độ/trường độ bằng STFT Phase Vocoder (dễ gây lệch pha hài âm và hiện tượng *nhòe/loãng âm* ở đoạn cuối câu ngắn), hệ thống áp dụng **Praat TD-PSOLA** (`Manipulation` → `PitchTier` & `DurationTier` → `Overlap-Add`) tác động trực tiếp lên chu kỳ xung thanh quản theo miền thời gian, giúp bảo toàn cấu trúc formant và giữ nguyên độ sắc nét của âm tiết cuối.
-3. **Rời rạc hóa ngữ điệu & Mô hình dự đoán ngữ điệu (Ellinas et al., Samsung AI — `Paper.pdf`):**
-   - Trích xuất $\log F_0$ trung bình ở cấp độ âm vị từ căn chỉnh thời gian (*Forced Alignment* `.TextGrid`).
-   - Chuẩn hóa **Z-score theo từng người nói**: $z_i = \frac{\log F_{0,i} - \mu_{\text{spk}}}{\sigma_{\text{spk}}}$ nhằm khử khác biệt âm vực nam/nữ.
-   - Phân cụm **$K$-Means thành 15 cụm $F_0$** (`1..15`) và **Balanced Clustering (chia quantile đều)** theo từng âm vị thành **15 cụm Duration** (`1..15`).
-   - **Data Augmentation** (Pitch Shift $\pm 2, \pm 4, \pm 6$ semitones; Tempo Scaling $0.7\times \dots 1.3\times$) chỉ trên tập huấn luyện để lấp đầy các cụm biên.
-   - Huấn luyện **Prosody Predictor** (2 nhánh 2-layer Bi-LSTM `128`-dim) bằng hàm mất mát **Ordinal Regression Loss** (Sigmoid + Binary Cross-Entropy trên 14 ngưỡng tích lũy) bảo toàn thứ tự tự nhiên giữa các cụm `1 < 2 < ... < 15`.
+   - Theo *Spoken Language Processing* (Mục 16.4.2, tr. 802), các phương pháp OLA/SOLA chỉ thay đổi được trường độ mà không chỉnh được cao độ, trong khi **PSOLA** đặt cửa sổ Hanning đồng bộ theo đúng chu kỳ xung thanh quản (*pitch epochs*) giúp biến đổi đồng thời **cao độ và thời lượng** mà vẫn bảo toàn cấu trúc phổ/formant.
+   - Bên cạnh đó, Mục 16.4.10 (tr. 812, Hình 16.15) chỉ rõ hiện tượng **lệch pha (Phase mismatches)** khi ghép nối các đoạn sóng cắt rời khác pha. Áp dụng **Praat TD-PSOLA** (`Manipulation` → `PitchTier` & `DurationTier` → `Overlap-Add`) trong một lượt liên tục giúp loại bỏ hoàn toàn hiện tượng *nhòe/loãng âm cuối câu* gặp phải ở STFT Phase Vocoder.
+3. **Ngữ điệu ký hiệu học (Symbolic Prosody), Nhấn trọng âm & Rời rạc hóa ngữ điệu (Huang et al., Ch. 15; Ellinas et al., Samsung AI — `Paper.pdf`):**
+   - Trong kiến trúc sinh ngữ điệu cổ điển (*Spoken Language Processing*, Mục 15.2 & Mục 15.4.6 tr. 747 về hệ thống ký hiệu ToBI/PROSPA), ngữ điệu được biểu diễn qua tầng ký hiệu rời rạc (xu hướng toàn câu, trọng âm từ, hình dáng đuôi câu) trước khi sinh đường cong $F_0$ liên tục; đồng thời cơ chế nhấn mạnh (*Emphasis*, Mục 15.7 tr. 771) dựa trên sự tương phản giữa nâng cao độ/trường độ vùng trọng tâm và giảm nhấn vùng xung quanh.
+   - Kế thừa định hướng Samsung AI (`Paper.pdf`), đồ án tự động hóa tầng *Symbolic Prosody* bằng cách trích xuất $\log F_0$ trung bình ở cấp độ âm vị từ `.TextGrid`, chuẩn hóa **Z-score theo từng người nói** ($z_i = \frac{\log F_{0,i} - \mu_{\text{spk}}}{\sigma_{\text{spk}}}$), phân cụm **$K$-Means thành 15 cụm $F_0$** (`1..15`) và **Balanced Clustering** theo từng âm vị thành **15 cụm Duration** (`1..15`).
+   - Áp dụng **Data Augmentation** (Pitch Shift $\pm 2, \pm 4, \pm 6$ semitones; Tempo Scaling $0.7\times \dots 1.3\times$) chỉ trên tập huấn luyện để lấp đầy các cụm biên, và huấn luyện **Prosody Predictor** (2 nhánh 2-layer Bi-LSTM `128`-dim) bằng **Ordinal Regression Loss** (14 ngưỡng Sigmoid) bảo toàn thứ tự tự nhiên `1 < 2 < ... < 15`.
 4. **Điều khiển ngữ điệu trực quan & phân tách đặc trưng (Raitio et al., Apple — `2009.06775v1.pdf`; Zhou et al., NUS/SUTD — `1-s2.0-S0167639321001308-main.pdf`):**
    - Tách biệt 3 yếu tố: *Nội dung ngôn ngữ (Phoneme + Tone Embedding)*, *Danh tính người nói (Speaker Embedding)* và *Ngữ cảnh hội thoại (Dialogue Act Embedding)*; đồng thời cho phép người dùng điều chỉnh trực tiếp Pitch, Speaking Rate và Pitch Range.
 5. **Căn chỉnh thời gian âm vị bằng CTC Forced Alignment:**
@@ -152,7 +151,7 @@ flowchart LR
   1. Người dùng nhập câu tiếng Việt, chọn ngữ cảnh (`neutral` / `question` / `confirmation` / `repetition`), chọn giọng đọc (mặc định `Nam Hải Đăng - Chuẩn Bắc`) và tùy chọn thanh trượt (Pitch, Speed, Pitch Range).
   2. Frontend gửi yêu cầu JSON tới `POST /api/v1/tts`.
   3. Backend gọi `fetch_base_tts_audio` (lấy từ cache `_BASE_TTS_CACHE` nếu trùng câu & giọng, hoặc tổng hợp qua `VieNeu-TTS` / `gTTS` / `Edge-TTS`).
-  4. Backend gọi `apply_prosody_transformation` (tìm điểm ranh giới RMS + biến đổi 1 lượt **Praat TD-PSOLA**), trích xuất chỉ số âm học (`extract_f0_and_metrics`), và chạy suy luận mạng `ProsodyPredictor` (`predict_neural_prosody`).
+  4. Backend gọi Praat TD-PSOLA 1 lượt theo chế độ `prosody_mode` (`apply_prosody_transformation` cho `rule_based` — mặc định trên Web Frontend — hoặc `apply_predictor_driven_td_psola` cho `predictor_driven` nối trực tiếp 15 cụm F0/Duration từ `ProsodyPredictor` vào `PitchTier`/`DurationTier`), trích xuất chỉ số âm học (`extract_f0_and_metrics`), và trả kèm `effective_prosody_mode` cùng kết quả `predict_neural_prosody`.
   5. Backend lưu file WAV vào `demo_outputs/`, mã hóa Base64 và trả JSON gồm audio + đường cong `f0_contour` + chuỗi 15 cụm.
   6. Frontend phát âm thanh, vẽ Waveform (HTML5 Canvas), vẽ đường cong $F_0$ (Chart.js) và hiển thị các thẻ cụm `1..15`.
 - **Luồng ngoại lệ:** Nếu câu trống → báo lỗi validation `422`; nếu engine TTS online (`gTTS`/`Edge-TTS`) lỗi mạng sau khi retry → trả mã `502` và thông báo rõ trên Toast.
@@ -192,7 +191,7 @@ sequenceDiagram
     UI->>API: POST /api/v1/tts (JSON request)
     API->>TTS: fetch_base_tts_audio(text, voice_id)
     TTS-->>API: Waveform gốc y_raw (22.05 kHz)
-    API->>DSP: apply_prosody_transformation(y_raw, act, sliders)
+    API->>DSP: TD-PSOLA 1-pass (rule_based hoặc predictor_driven)
     DSP-->>API: Waveform y_out + split_times
     API->>DSP: extract_f0_and_metrics(y_out)
     DSP-->>API: F0 contour, Head/Tail F0, 8 acoustic tokens
@@ -213,7 +212,7 @@ sequenceDiagram
 | `/` | `GET` | — | Trang Web UI tĩnh (`frontend/index.html`) |
 | `/health` | `GET` | — | Trạng thái server, `neural_prosody_predictor_loaded`, danh sách `available_voices` (`id: 0..8`) |
 | `/api/v1/classify-sentence` | `POST` | `{ "text": "..." }` | `sentence_type` (`question`/`confirmation`/`repetition`/`neutral`) + giải thích |
-| `/api/v1/tts` | `POST` | `text`, `sentence_type`, `speaker_id (0..20)`, `speed`, `pitch_shift`, `pitch_range`, `return_base64` | `duration_sec`, `rtf`, `acoustic_metrics`, `f0_contour`, `neural_prosody_prediction`, `wav_filename`, `audio_base64` |
+| `/api/v1/tts` | `POST` | `text`, `sentence_type`, `speaker_id (0..8)`, `prosody_mode (rule_based / predictor_driven)`, `speed`, `pitch_shift`, `pitch_range`, `return_base64` | `duration_sec`, `rtf`, `prosody_mode`, `effective_prosody_mode`, `acoustic_metrics`, `f0_contour`, `neural_prosody_prediction`, `wav_filename`, `audio_base64` |
 | `/api/v1/tts-triplet` | `POST` | `text`, `speaker_id`, `speed`, `pitch_range`, `return_base64` | Dict `variants` chứa đủ 4 chế độ (`neutral`, `question`, `confirmation`, `repetition`) kèm `delta_head_hz`, `delta_tail_hz` |
 | `/api/v1/audio/{filename}` | `GET` | `filename` | File nhị phân `audio/wav` để tải xuống |
 
@@ -246,7 +245,9 @@ Hệ thống đã được kiểm thử tự động qua `FastAPI TestClient`, k
 
 ---
 
-### 3.6. Thử nghiệm: Thực nghiệm Định lượng (Objective Evaluation)
+### 3.6. Thử nghiệm: Thực nghiệm Định lượng (Glass-box / Objective Evaluation)
+
+Theo khung đánh giá hệ thống TTS trong *Spoken Language Processing* (Mục 15.8 tr. 771–772 & Mục 16.6 tr. 817), đánh giá định lượng ở mức mô-đun (**Glass-box Evaluation**) cho phép đo tách biệt hiệu năng của bộ dự đoán ngữ điệu `ProsodyPredictor` và chất lượng biến đổi âm học TD-PSOLA.
 
 #### 1. Bộ dữ liệu & Kết quả huấn luyện `ConversationalProsodyPredictor`
 - **Tập âm thanh đa người nói (`data/wavs_clean/`):** `162` file WAV (`7.87` phút, trung bình `2.91 s`/câu) từ 2 giọng `el_nam` (`81` file) và `el_nu` (`81` file), tương ứng `54` bộ ba (`54` Q / `54` C / `54` R). Rà soát ASR tiếng Việt khắc phục `12` cặp (`24` file) đặt nhầm tên → `0/162` lỗi nội dung.
@@ -258,7 +259,7 @@ Hệ thống đã được kiểm thử tự động qua `FastAPI TestClient`, k
 | **Validation (`24` mẫu gốc, Epoch 15)** | `0.6588` | `1.25` | — | `68.1%` | `2.75` | `35.2%` |
 | **Held-out Test (`24` mẫu chưa từng thấy)** | `0.6860` | **`1.265`** | `29.09%` | **`66.36%`** | `2.974` | `35.06%` |
 
-*(Ghi chú: Ở bài kiểm thử kỹ thuật trên dữ liệu quy luật giả lập `synthetic_benchmark`, mô hình đạt `F0 MAE = 0.37`, `Acc ±1 = 99.2%`. Kết quả `Acc ±1 = 66.36%` trên tập Held-out Test thật phản ánh trung thực độ biến thiên tự nhiên của giọng nói hội thoại trên 15 cụm liên tiếp.)*
+*(Ghi chú: Ở bài kiểm thử kỹ thuật trên dữ liệu quy luật giả lập `synthetic_benchmark`, mô hình đạt `F0 MAE = 0.37`, `Acc ±1 = 99.2%`. Trên tập Held-out Test thật, kết quả `F0 Acc ±1 = 66.36%` cao hơn rõ rệt so với `Duration Acc ±1 = 35.06%`; theo thực nghiệm kinh điển trong Huang et al. Mục 15.8 tr. 772, tổng hợp đường cong cao độ $F_0$ vừa khó hơn vừa có tác động quyết định lớn hơn nhiều tới cảm nhận tự nhiên của người nghe so với trường độ.)*
 
 #### 2. Đánh giá phân tách ngữ điệu theo vùng câu (`evaluate.py --mode triplet_acoustics`)
 Thực hiện trên `5` câu kiểm thử (`EVAL_01..EVAL_05`) × `4` chế độ = `20` mẫu với pipeline **VieNeu-TTS (`Hải Đăng`) + Praat TD-PSOLA**:
@@ -280,9 +281,9 @@ Thực hiện trên `5` câu kiểm thử (`EVAL_01..EVAL_05`) × `4` chế đ�
 
 ---
 
-### 3.7. Thử nghiệm: Đánh giá Chủ quan Người nghe (Subjective Evaluation)
+### 3.7. Thử nghiệm: Đánh giá Chủ quan Người nghe (Black-box / Subjective Evaluation)
 
-Nhằm đánh giá trực tiếp cảm nhận tai người, hệ thống thiết kế bài kiểm tra đánh giá chủ quan trên `15` mẫu (`EVAL_01..EVAL_05` × 3 ngữ cảnh), đồng thời đóng gói bộ **khảo sát nghe mù (Blind Listening Survey)** gồm `15` file đã xáo trộn & ẩn nhãn (`evaluation/blind_survey/audio/SAMPLE_01..15.wav`) kèm bảng đáp án tách rời (`evaluation/blind_answer_key.csv`) và công cụ gộp tự động (`prepare_blind_survey.py`).
+Tương ứng với đánh giá hộp đen (**Black-box Evaluation** — đo đồng thời độ rõ chữ *Intelligibility* và độ tự nhiên *Naturalness / MOS*, *Spoken Language Processing*, Mục 16.6 tr. 817–820), hệ thống thiết kế bài kiểm tra đánh giá chủ quan trên `15` mẫu (`EVAL_01..EVAL_05` × 3 ngữ cảnh), đồng thời đóng gói bộ **khảo sát nghe mù (Blind Listening Survey)** gồm `15` file đã xáo trộn & ẩn nhãn (`evaluation/blind_survey/audio/SAMPLE_01..15.wav`) kèm bảng đáp án tách rời (`evaluation/blind_answer_key.csv`) và công cụ gộp tự động (`prepare_blind_survey.py`).
 
 #### Kết quả đánh giá sơ bộ (`evaluation/survey_listening_sheet.csv` — `15` lượt nghe thử nội bộ)
 
@@ -294,7 +295,7 @@ Nhằm đánh giá trực tiếp cảm nhận tai người, hệ thống thiết
 | **Tổng thể (`OVERALL`)** | **`15`** | **`100.0%`** | **`4.00`** | **`4.67`** |
 
 - **Biểu đồ kết quả:** `evaluation/figures/fig3_confusion_matrix_mos.png`.
-- **Phân tích hạn chế & mở rộng:** Số liệu trên là kết quả kiểm thử sơ bộ trên 1 người nghe (`N = 1`, nên sai số chuẩn `95% CI = 0.00`); nhóm ghi nhận rằng với những câu trần thuật tiếng Việt kết thúc bằng thanh huyền (*"giờ"*, *"rồi"*), hiện tượng giao thoa giữa thanh điệu nội tại và ngữ điệu câu hỏi khiến câu đơn không ngữ cảnh nghe tinh tế hơn so với câu có tiểu từ nghi vấn. Khi thu thập thêm phiếu nghe mù từ nhiều người nghe độc lập (`N = 3–5`) qua bộ `blind_survey/`, bảng này và hình `fig3` sẽ được cập nhật tự động để có khoảng tin cậy `95% CI` khách quan hơn.
+- **Phân tích hạn chế & mở rộng:** Số liệu trên là kết quả kiểm thử sơ bộ trên 1 người nghe (`N = 1`, nên sai số chuẩn `95% CI = 0.00`). Theo khuyến nghị trong *Spoken Language Processing* (Mục 16.6, tr. 820), đánh giá nghe thử chuẩn cần tối thiểu **5 người nghe độc lập** trở lên để giảm biên sai số (`margin of error`). Nhóm cũng ghi nhận với những câu trần thuật tiếng Việt kết thúc bằng thanh huyền (*"giờ"*, *"rồi"*), hiện tượng giao thoa giữa thanh điệu nội tại và ngữ điệu câu hỏi khiến câu đơn không ngữ cảnh nghe tinh tế hơn câu có tiểu từ nghi vấn; khi thu thập thêm phiếu nghe mù từ nhiều người nghe qua bộ `blind_survey/`, bảng này và hình `fig3` sẽ được cập nhật tự động để có khoảng tin cậy `95% CI` khách quan hơn.
 
 ---
 
@@ -312,10 +313,11 @@ Nhằm đánh giá trực tiếp cảm nhận tai người, hệ thống thiết
 
 ## TÀI LIỆU THAM KHẢO (TLTK)
 
-1. N. Ellinas, G. Vamvoukakis, K. Markopoulos, A. Chalamandaris, P. Tsiakoulis, and S. Raptis, *"High Quality Streaming Speech Synthesis with Low, Sentence-Length-Independent Latency"* / *Discrete Phoneme-Level Prosody Control with Ordinal Regression*, Samsung AI Research (`Paper.pdf`).
-2. T. Raitio, R. Rasipuram, and D. Castellani, *"Controllable Neural Text-to-Speech Synthesis Using Intuitive Prosodic Features"*, Apple Inc., arXiv:2009.06775v1, 2020 (`2009.06775v1.pdf`).
-3. K. Zhou, B. Sisman, R. Liu, and H. Li, *"Emotional Voice Conversion: Theory, Databases and ESD"*, Speech Communication, Elsevier, 2022 (`1-s2.0-S0167639321001308-main.pdf`).
-4. P. Boersma and D. Weenink, *"Praat: doing phonetics by computer"* & Y. Jadoul et al., *"Introducing Parselmouth: A Python interface to Praat"*, Journal of Phonetics, vol. 71, pp. 1–15, 2018.
-5. `pnnbao-ump/VieNeu-TTS-v3-Turbo` — Vietnamese 48 kHz Neural Text-to-Speech ONNX Engine, Hugging Face / PyPI (`vieneu`).
-6. `nguyenvulebinh/wav2vec2-base-vietnamese-250h` — Vietnamese Pre-trained Wav2Vec2 Acoustic Model for CTC Forced Alignment, Hugging Face.
-7. B. McFee et al., *"librosa: Audio and Music Signal Analysis in Python"*, Proc. SciPy, 2015.
+1. X. Huang, A. Acero, and H.-W. Hon, *"Spoken Language Processing: A Guide to Theory, Algorithm, and System Development"*, Prentice Hall PTR, 2001 (Chapters 14, 15, 16, 17).
+2. N. Ellinas, G. Vamvoukakis, K. Markopoulos, A. Chalamandaris, P. Tsiakoulis, and S. Raptis, *"High Quality Streaming Speech Synthesis with Low, Sentence-Length-Independent Latency"* / *Discrete Phoneme-Level Prosody Control with Ordinal Regression*, Samsung AI Research (`Paper.pdf`).
+3. T. Raitio, R. Rasipuram, and D. Castellani, *"Controllable Neural Text-to-Speech Synthesis Using Intuitive Prosodic Features"*, Apple Inc., arXiv:2009.06775v1, 2020 (`2009.06775v1.pdf`).
+4. K. Zhou, B. Sisman, R. Liu, and H. Li, *"Emotional Voice Conversion: Theory, Databases and ESD"*, Speech Communication, Elsevier, 2022 (`1-s2.0-S0167639321001308-main.pdf`).
+5. P. Boersma and D. Weenink, *"Praat: doing phonetics by computer"* & Y. Jadoul et al., *"Introducing Parselmouth: A Python interface to Praat"*, Journal of Phonetics, vol. 71, pp. 1–15, 2018.
+6. `pnnbao-ump/VieNeu-TTS-v3-Turbo` — Vietnamese 48 kHz Neural Text-to-Speech ONNX Engine, Hugging Face / PyPI (`vieneu`).
+7. `nguyenvulebinh/wav2vec2-base-vietnamese-250h` — Vietnamese Pre-trained Wav2Vec2 Acoustic Model for CTC Forced Alignment, Hugging Face.
+8. B. McFee et al., *"librosa: Audio and Music Signal Analysis in Python"*, Proc. SciPy, 2015.

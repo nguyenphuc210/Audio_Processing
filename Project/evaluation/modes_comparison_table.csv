@@ -1,0 +1,16 @@
+eval_id,text,base_wav_path,act,base_head_hz,base_tail_hz,rule_delta_head_hz,rule_delta_tail_hz,rule_rtf,pred_delta_head_hz,pred_delta_tail_hz,pred_rtf
+EVAL_01,Hôm nay bạn đi học về rồi à,evaluation/audio_samples/EVAL_01_neutral.wav,question,210.37,125.18,-4.76,18.6,0.0568,-2.35,-1.11,0.1573
+EVAL_01,Hôm nay bạn đi học về rồi à,evaluation/audio_samples/EVAL_01_neutral.wav,confirmation,210.37,125.18,-4.83,-8.39,0.0619,-11.48,-2.78,0.0821
+EVAL_01,Hôm nay bạn đi học về rồi à,evaluation/audio_samples/EVAL_01_neutral.wav,repetition,210.37,125.18,28.78,8.6,0.0563,1.4,6.08,0.0866
+EVAL_02,Chiều nay nhóm mình họp lúc năm giờ,evaluation/audio_samples/EVAL_02_neutral.wav,question,176.9,122.13,1.19,14.75,0.0588,-0.62,1.39,0.0844
+EVAL_02,Chiều nay nhóm mình họp lúc năm giờ,evaluation/audio_samples/EVAL_02_neutral.wav,confirmation,176.9,122.13,-0.49,-6.58,0.0593,-6.35,-4.31,0.0908
+EVAL_02,Chiều nay nhóm mình họp lúc năm giờ,evaluation/audio_samples/EVAL_02_neutral.wav,repetition,176.9,122.13,23.25,11.49,0.0571,5.01,5.85,0.0773
+EVAL_03,Anh vừa gửi báo cáo môn xử lý tiếng nói rồi,evaluation/audio_samples/EVAL_03_neutral.wav,question,152.25,130.23,0.5,14.58,0.0551,2.09,4.11,0.085
+EVAL_03,Anh vừa gửi báo cáo môn xử lý tiếng nói rồi,evaluation/audio_samples/EVAL_03_neutral.wav,confirmation,152.25,130.23,1.37,-6.28,0.0596,-7.81,-3.64,0.0871
+EVAL_03,Anh vừa gửi báo cáo môn xử lý tiếng nói rồi,evaluation/audio_samples/EVAL_03_neutral.wav,repetition,152.25,130.23,26.54,9.57,0.0541,8.94,6.23,0.0867
+EVAL_04,Độ chính xác đạt trên tám mươi phần trăm,evaluation/audio_samples/EVAL_04_neutral.wav,question,201.96,134.99,-1.18,21.73,0.0518,3.23,-0.96,0.077
+EVAL_04,Độ chính xác đạt trên tám mươi phần trăm,evaluation/audio_samples/EVAL_04_neutral.wav,confirmation,201.96,134.99,-1.1,-8.05,0.0528,-21.83,-4.62,0.0764
+EVAL_04,Độ chính xác đạt trên tám mươi phần trăm,evaluation/audio_samples/EVAL_04_neutral.wav,repetition,201.96,134.99,31.11,8.45,0.0462,15.46,8.46,0.0797
+EVAL_05,Thầy giáo đã gửi phản hồi về đề cương đồ án,evaluation/audio_samples/EVAL_05_neutral.wav,question,188.44,159.89,2.21,14.19,0.0602,2.45,-0.41,0.0972
+EVAL_05,Thầy giáo đã gửi phản hồi về đề cương đồ án,evaluation/audio_samples/EVAL_05_neutral.wav,confirmation,188.44,159.89,0.95,-9.0,0.058,-8.83,-7.59,0.089
+EVAL_05,Thầy giáo đã gửi phản hồi về đề cương đồ án,evaluation/audio_samples/EVAL_05_neutral.wav,repetition,188.44,159.89,32.9,8.67,0.0846,6.01,0.5,0.1162

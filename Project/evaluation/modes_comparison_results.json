@@ -1,0 +1,251 @@
+{
+  "num_sentences": 5,
+  "summary": {
+    "rule_based": {
+      "question": {
+        "mean_delta_head_hz": -0.41,
+        "mean_delta_tail_hz": 16.77,
+        "mean_rtf": 0.0565
+      },
+      "confirmation": {
+        "mean_delta_head_hz": -0.82,
+        "mean_delta_tail_hz": -7.66,
+        "mean_rtf": 0.0583
+      },
+      "repetition": {
+        "mean_delta_head_hz": 28.51,
+        "mean_delta_tail_hz": 9.36,
+        "mean_rtf": 0.0596
+      }
+    },
+    "predictor_driven": {
+      "question": {
+        "mean_delta_head_hz": 0.96,
+        "mean_delta_tail_hz": 0.6,
+        "mean_rtf": 0.1002
+      },
+      "confirmation": {
+        "mean_delta_head_hz": -11.26,
+        "mean_delta_tail_hz": -4.59,
+        "mean_rtf": 0.0851
+      },
+      "repetition": {
+        "mean_delta_head_hz": 7.36,
+        "mean_delta_tail_hz": 5.43,
+        "mean_rtf": 0.0893
+      }
+    }
+  },
+  "details": [
+    {
+      "eval_id": "EVAL_01",
+      "text": "Hôm nay bạn đi học về rồi à",
+      "base_wav_path": "evaluation/audio_samples/EVAL_01_neutral.wav",
+      "act": "question",
+      "base_head_hz": 210.37,
+      "base_tail_hz": 125.18,
+      "rule_delta_head_hz": -4.76,
+      "rule_delta_tail_hz": 18.6,
+      "rule_rtf": 0.0568,
+      "pred_delta_head_hz": -2.35,
+      "pred_delta_tail_hz": -1.11,
+      "pred_rtf": 0.1573
+    },
+    {
+      "eval_id": "EVAL_01",
+      "text": "Hôm nay bạn đi học về rồi à",
+      "base_wav_path": "evaluation/audio_samples/EVAL_01_neutral.wav",
+      "act": "confirmation",
+      "base_head_hz": 210.37,
+      "base_tail_hz": 125.18,
+      "rule_delta_head_hz": -4.83,
+      "rule_delta_tail_hz": -8.39,
+      "rule_rtf": 0.0619,
+      "pred_delta_head_hz": -11.48,
+      "pred_delta_tail_hz": -2.78,
+      "pred_rtf": 0.0821
+    },
+    {
+      "eval_id": "EVAL_01",
+      "text": "Hôm nay bạn đi học về rồi à",
+      "base_wav_path": "evaluation/audio_samples/EVAL_01_neutral.wav",
+      "act": "repetition",
+      "base_head_hz": 210.37,
+      "base_tail_hz": 125.18,
+      "rule_delta_head_hz": 28.78,
+      "rule_delta_tail_hz": 8.6,
+      "rule_rtf": 0.0563,
+      "pred_delta_head_hz": 1.4,
+      "pred_delta_tail_hz": 6.08,
+      "pred_rtf": 0.0866
+    },
+    {
+      "eval_id": "EVAL_02",
+      "text": "Chiều nay nhóm mình họp lúc năm giờ",
+      "base_wav_path": "evaluation/audio_samples/EVAL_02_neutral.wav",
+      "act": "question",
+      "base_head_hz": 176.9,
+      "base_tail_hz": 122.13,
+      "rule_delta_head_hz": 1.19,
+      "rule_delta_tail_hz": 14.75,
+      "rule_rtf": 0.0588,
+      "pred_delta_head_hz": -0.62,
+      "pred_delta_tail_hz": 1.39,
+      "pred_rtf": 0.0844
+    },
+    {
+      "eval_id": "EVAL_02",
+      "text": "Chiều nay nhóm mình họp lúc năm giờ",
+      "base_wav_path": "evaluation/audio_samples/EVAL_02_neutral.wav",
+      "act": "confirmation",
+      "base_head_hz": 176.9,
+      "base_tail_hz": 122.13,
+      "rule_delta_head_hz": -0.49,
+      "rule_delta_tail_hz": -6.58,
+      "rule_rtf": 0.0593,
+      "pred_delta_head_hz": -6.35,
+      "pred_delta_tail_hz": -4.31,
+      "pred_rtf": 0.0908
+    },
+    {
+      "eval_id": "EVAL_02",
+      "text": "Chiều nay nhóm mình họp lúc năm giờ",
+      "base_wav_path": "evaluation/audio_samples/EVAL_02_neutral.wav",
+      "act": "repetition",
+      "base_head_hz": 176.9,
+      "base_tail_hz": 122.13,
+      "rule_delta_head_hz": 23.25,
+      "rule_delta_tail_hz": 11.49,
+      "rule_rtf": 0.0571,
+      "pred_delta_head_hz": 5.01,
+      "pred_delta_tail_hz": 5.85,
+      "pred_rtf": 0.0773
+    },
+    {
+      "eval_id": "EVAL_03",
+      "text": "Anh vừa gửi báo cáo môn xử lý tiếng nói rồi",
+      "base_wav_path": "evaluation/audio_samples/EVAL_03_neutral.wav",
+      "act": "question",
+      "base_head_hz": 152.25,
+      "base_tail_hz": 130.23,
+      "rule_delta_head_hz": 0.5,
+      "rule_delta_tail_hz": 14.58,
+      "rule_rtf": 0.0551,
+      "pred_delta_head_hz": 2.09,
+      "pred_delta_tail_hz": 4.11,
+      "pred_rtf": 0.085
+    },
+    {
+      "eval_id": "EVAL_03",
+      "text": "Anh vừa gửi báo cáo môn xử lý tiếng nói rồi",
+      "base_wav_path": "evaluation/audio_samples/EVAL_03_neutral.wav",
+      "act": "confirmation",
+      "base_head_hz": 152.25,
+      "base_tail_hz": 130.23,
+      "rule_delta_head_hz": 1.37,
+      "rule_delta_tail_hz": -6.28,
+      "rule_rtf": 0.0596,
+      "pred_delta_head_hz": -7.81,
+      "pred_delta_tail_hz": -3.64,
+      "pred_rtf": 0.0871
+    },
+    {
+      "eval_id": "EVAL_03",
+      "text": "Anh vừa gửi báo cáo môn xử lý tiếng nói rồi",
+      "base_wav_path": "evaluation/audio_samples/EVAL_03_neutral.wav",
+      "act": "repetition",
+      "base_head_hz": 152.25,
+      "base_tail_hz": 130.23,
+      "rule_delta_head_hz": 26.54,
+      "rule_delta_tail_hz": 9.57,
+      "rule_rtf": 0.0541,
+      "pred_delta_head_hz": 8.94,
+      "pred_delta_tail_hz": 6.23,
+      "pred_rtf": 0.0867
+    },
+    {
+      "eval_id": "EVAL_04",
+      "text": "Độ chính xác đạt trên tám mươi phần trăm",
+      "base_wav_path": "evaluation/audio_samples/EVAL_04_neutral.wav",
+      "act": "question",
+      "base_head_hz": 201.96,
+      "base_tail_hz": 134.99,
+      "rule_delta_head_hz": -1.18,
+      "rule_delta_tail_hz": 21.73,
+      "rule_rtf": 0.0518,
+      "pred_delta_head_hz": 3.23,
+      "pred_delta_tail_hz": -0.96,
+      "pred_rtf": 0.077
+    },
+    {
+      "eval_id": "EVAL_04",
+      "text": "Độ chính xác đạt trên tám mươi phần trăm",
+      "base_wav_path": "evaluation/audio_samples/EVAL_04_neutral.wav",
+      "act": "confirmation",
+      "base_head_hz": 201.96,
+      "base_tail_hz": 134.99,
+      "rule_delta_head_hz": -1.1,
+      "rule_delta_tail_hz": -8.05,
+      "rule_rtf": 0.0528,
+      "pred_delta_head_hz": -21.83,
+      "pred_delta_tail_hz": -4.62,
+      "pred_rtf": 0.0764
+    },
+    {
+      "eval_id": "EVAL_04",
+      "text": "Độ chính xác đạt trên tám mươi phần trăm",
+      "base_wav_path": "evaluation/audio_samples/EVAL_04_neutral.wav",
+      "act": "repetition",
+      "base_head_hz": 201.96,
+      "base_tail_hz": 134.99,
+      "rule_delta_head_hz": 31.11,
+      "rule_delta_tail_hz": 8.45,
+      "rule_rtf": 0.0462,
+      "pred_delta_head_hz": 15.46,
+      "pred_delta_tail_hz": 8.46,
+      "pred_rtf": 0.0797
+    },
+    {
+      "eval_id": "EVAL_05",
+      "text": "Thầy giáo đã gửi phản hồi về đề cương đồ án",
+      "base_wav_path": "evaluation/audio_samples/EVAL_05_neutral.wav",
+      "act": "question",
+      "base_head_hz": 188.44,
+      "base_tail_hz": 159.89,
+      "rule_delta_head_hz": 2.21,
+      "rule_delta_tail_hz": 14.19,
+      "rule_rtf": 0.0602,
+      "pred_delta_head_hz": 2.45,
+      "pred_delta_tail_hz": -0.41,
+      "pred_rtf": 0.0972
+    },
+    {
+      "eval_id": "EVAL_05",
+      "text": "Thầy giáo đã gửi phản hồi về đề cương đồ án",
+      "base_wav_path": "evaluation/audio_samples/EVAL_05_neutral.wav",
+      "act": "confirmation",
+      "base_head_hz": 188.44,
+      "base_tail_hz": 159.89,
+      "rule_delta_head_hz": 0.95,
+      "rule_delta_tail_hz": -9.0,
+      "rule_rtf": 0.058,
+      "pred_delta_head_hz": -8.83,
+      "pred_delta_tail_hz": -7.59,
+      "pred_rtf": 0.089
+    },
+    {
+      "eval_id": "EVAL_05",
+      "text": "Thầy giáo đã gửi phản hồi về đề cương đồ án",
+      "base_wav_path": "evaluation/audio_samples/EVAL_05_neutral.wav",
+      "act": "repetition",
+      "base_head_hz": 188.44,
+      "base_tail_hz": 159.89,
+      "rule_delta_head_hz": 32.9,
+      "rule_delta_tail_hz": 8.67,
+      "rule_rtf": 0.0846,
+      "pred_delta_head_hz": 6.01,
+      "pred_delta_tail_hz": 0.5,
+      "pred_rtf": 0.1162
+    }
+  ]
+}

@@ -73,32 +73,167 @@ def get_neural_prosody_predictor():
         )
         model.load_state_dict(ckpt["model_state"])
         model.eval()
-        _PREDICTOR_CACHE = (model, ph2id)
+        _PREDICTOR_CACHE = (model, ph2id, spk2id)
         return _PREDICTOR_CACHE
     except Exception:
         return None
 
 
-def predict_neural_prosody(text: str, act_key: str):
+def resolve_predictor_speaker_id(voice_id: str | None, spk2id: dict) -> tuple[int, str]:
+    """Ánh xạ giọng đọc demo/API (nam/nữ) về speaker_id tương ứng trong mô hình ProsodyPredictor."""
+    female_markers = ("Ngọc Huyền", "Trúc Ly", "gtts:vi", "HoaiMy", "Hoài My")
+    if voice_id and any(m in str(voice_id) for m in female_markers):
+        spk_name = "el_nu"
+        return int(spk2id.get("el_nu", 1)), spk_name
+    spk_name = "el_nam"
+    return int(spk2id.get("el_nam", 0)), spk_name
+
+
+def predict_neural_prosody(text: str, act_key: str, voice_id: str | None = None):
     """Dự đoán chuỗi nhãn F0 & Duration (1..15) ở cấp độ âm vị bằng PyTorch ProsodyPredictor."""
     loaded = get_neural_prosody_predictor()
     if loaded is None or act_key not in ACT_NAME_TO_ID:
         return None
-    model, ph2id = loaded
+    model, ph2id, spk2id = loaded
     phs, tones = text_to_phoneme_sequence(text)
     if not phs:
         return None
+    spk_idx, spk_name = resolve_predictor_speaker_id(voice_id, spk2id)
     ph_ids = torch.tensor([[ph2id.get(p, ph2id["<unk>"]) for p in phs]], dtype=torch.long)
     tone_ids = torch.tensor([tones], dtype=torch.long)
     act_tensor = torch.tensor([ACT_NAME_TO_ID[act_key]], dtype=torch.long)
-    spk_tensor = torch.tensor([0], dtype=torch.long)
+    spk_tensor = torch.tensor([spk_idx], dtype=torch.long)
     with torch.no_grad():
         f0_logits, dur_logits = model(ph_ids, tone_ids, act_tensor, spk_tensor)
         f0_pred = decode_ordinal_logits(f0_logits)[0].tolist()
         dur_pred = decode_ordinal_logits(dur_logits)[0].tolist()
     f0_clean = [0 if p == "pau" else v for p, v in zip(phs, f0_pred)]
     dur_clean = [0 if p == "pau" else v for p, v in zip(phs, dur_pred)]
-    return {"phonemes": phs, "f0": f0_clean, "dur": dur_clean}
+    return {"phonemes": phs, "f0": f0_clean, "dur": dur_clean, "speaker_id": spk_idx, "speaker_name": spk_name}
+
+
+_CLUSTER_STATS_CACHE = None
+
+
+def get_prosody_cluster_stats():
+    """Tải tâm cụm F0 (15 cụm Z-score) và thống kê speaker từ prosody_dataset.pt."""
+    global _CLUSTER_STATS_CACHE
+    if _CLUSTER_STATS_CACHE is not None:
+        return _CLUSTER_STATS_CACHE
+    ds_path = os.path.join(BASE_DIR, "data", "processed", "prosody_dataset.pt")
+    f0_centers = np.linspace(-2.0, 2.0, 15, dtype=np.float64)
+    speaker_stats = {"el_nam": (5.0544, 0.2124), "el_nu": (5.5435, 0.2083)}
+    if os.path.exists(ds_path):
+        try:
+            ds = torch.load(ds_path, map_location="cpu", weights_only=False)
+            if "f0_centers" in ds:
+                f0_centers = np.asarray(ds["f0_centers"], dtype=np.float64).reshape(-1)
+            if "speaker_stats" in ds:
+                speaker_stats = ds["speaker_stats"]
+        except Exception:
+            pass
+    _CLUSTER_STATS_CACHE = (f0_centers, speaker_stats)
+    return _CLUSTER_STATS_CACHE
+
+
+def apply_predictor_driven_td_psola(
+    y: np.ndarray,
+    sr: int,
+    text: str,
+    sentence_type: str,
+    voice_id: str | None = None,
+    manual_pitch_shift: float = 0.0,
+    speed_scale: float = 1.0,
+    pitch_range_scale: float = 1.0,
+):
+    """
+    Điều biến ngữ điệu trực tiếp từ chuỗi nhãn 15 cụm F0 & Duration do mạng
+    ConversationalProsodyPredictor dự đoán (sát quy trình bài báo Ellinas et al., 2023):
+    - Dự đoán nhãn (1..15) cho cả 3 hành vi (Q/C/R) của cùng câu và tách phần dư ngữ cảnh
+      delta_z_i = z_i(act) - mean_act(z_i) để bảo toàn thanh điệu tự thân của giọng nền.
+    - Chuyển delta_z_i sang bán cung bằng sigma_log của speaker (el_nam/el_nu) và ánh xạ
+      vào PitchTier, đồng thời ánh xạ phần dư Duration vào DurationTier của Praat TD-PSOLA.
+    """
+    y_clean = trim_and_pad_audio(y, sr)
+    if len(y_clean) == 0 or sentence_type == "neutral":
+        return apply_prosody_transformation(
+            y, sr, "neutral",
+            manual_pitch_shift=manual_pitch_shift,
+            speed_scale=speed_scale,
+            pitch_range_scale=pitch_range_scale,
+        )
+
+    preds = {}
+    for act in ("question", "confirmation", "repetition"):
+        res = predict_neural_prosody(text, act, voice_id=voice_id)
+        if res is None:
+            return apply_prosody_transformation(
+                y, sr, sentence_type,
+                manual_pitch_shift=manual_pitch_shift,
+                speed_scale=speed_scale,
+                pitch_range_scale=pitch_range_scale,
+            )
+        preds[act] = res
+
+    if sentence_type not in preds:
+        return y_clean, []
+
+    f0_centers, speaker_stats = get_prosody_cluster_stats()
+    spk_name = preds[sentence_type].get("speaker_name", "el_nam")
+    _, sigma_log = speaker_stats.get(spk_name, (5.0544, 0.2124))
+    ln2_over_12 = np.log(2.0) / 12.0
+
+    phs = preds[sentence_type]["phonemes"]
+    valid_idx = [i for i, p in enumerate(phs) if p != "pau"]
+    if len(valid_idx) < 2:
+        return y_clean, []
+
+    def _to_z(seq):
+        return np.array([f0_centers[min(max(int(seq[i]) - 1, 0), len(f0_centers) - 1)] for i in valid_idx], dtype=np.float64)
+
+    def _to_d(seq):
+        return np.array([float(seq[i]) for i in valid_idx], dtype=np.float64)
+
+    z_all = np.stack([_to_z(preds[a]["f0"]) for a in ("question", "confirmation", "repetition")], axis=0)
+    d_all = np.stack([_to_d(preds[a]["dur"]) for a in ("question", "confirmation", "repetition")], axis=0)
+
+    z_mean = np.mean(z_all, axis=0)
+    d_mean = np.mean(d_all, axis=0)
+
+    z_target = _to_z(preds[sentence_type]["f0"])
+    d_target = _to_d(preds[sentence_type]["dur"])
+
+    # Phần dư ngữ điệu do hành vi hội thoại tạo ra (đơn vị semitone)
+    delta_st = ((z_target - z_mean) * float(sigma_log) / ln2_over_12) * float(pitch_range_scale)
+    # Làm mượt nhẹ trên chuỗi âm vị để tránh bậc thang đột ngột giữa các âm tiết
+    if len(delta_st) >= 3:
+        kernel = np.array([0.25, 0.5, 0.25], dtype=np.float64)
+        delta_st = np.convolve(np.pad(delta_st, (1, 1), mode="edge"), kernel, mode="valid")
+    delta_st = np.clip(delta_st, -4.5, 4.5)
+
+    # Hệ số trường độ tương đối từ phần dư cụm Duration (1..15)
+    inv_speed = 1.0 / max(0.5, float(speed_scale))
+    dur_factors = np.clip(1.0 + 0.035 * (d_target - d_mean), 0.84, 1.20) * inv_speed
+    if len(dur_factors) >= 3:
+        kernel = np.array([0.25, 0.5, 0.25], dtype=np.float64)
+        dur_factors = np.convolve(np.pad(dur_factors, (1, 1), mode="edge"), kernel, mode="valid")
+
+    dur = len(y_clean) / float(sr)
+    pos_t = np.linspace(0.02 * dur, 0.98 * dur, len(valid_idx))
+
+    def _pred_pitch_fn(t_val: float, _d: float) -> float:
+        st_val = float(np.interp(t_val, pos_t, delta_st))
+        return float(manual_pitch_shift) + st_val
+
+    # Lấy tối đa 12 điểm nút DurationTier phân bố đều dọc câu để tránh quá dày
+    step_idx = np.linspace(0, len(valid_idx) - 1, min(12, len(valid_idx))).astype(int)
+    dur_pts = [(float(pos_t[i]), float(dur_factors[i])) for i in step_idx]
+
+    y_out = _apply_td_psola(y_clean, sr, _pred_pitch_fn, dur_pts)
+    peak = float(np.max(np.abs(y_out))) if len(y_out) > 0 else 0.0
+    if peak > 1e-6:
+        y_out = y_out * (0.92 / peak)
+    return y_out.astype(np.float32), []
 
 VOICE_MAP = {
     "Nam (Hải Đăng - Chuẩn Bắc ⭐)": "vieneu:Hải Đăng",
@@ -759,7 +894,7 @@ async def synthesize_speech(
 
     tokens_str = " → ".join([f"`{tok}`" for tok in metrics["tokens_f0"]]) if metrics["tokens_f0"] else "N/A"
 
-    neural_res = predict_neural_prosody(text, type_key)
+    neural_res = predict_neural_prosody(text, type_key, voice_id=voice_id)
     if neural_res is not None:
         preview_n = min(14, len(neural_res["f0"]))
         suffix = " ..." if len(neural_res["f0"]) > preview_n else ""
