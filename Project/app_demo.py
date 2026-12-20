@@ -729,7 +729,7 @@ def _get_vieneu_engine():
     with _VIENEU_LOCK:
         if _VIENEU_ENGINE is None:
             from vieneu import Vieneu
-            _VIENEU_ENGINE = Vieneu()
+            _VIENEU_ENGINE = Vieneu(device="cpu", backend="onnx")
         return _VIENEU_ENGINE
 
 
