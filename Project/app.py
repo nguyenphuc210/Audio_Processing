@@ -73,8 +73,11 @@ if __name__ == "__main__":
         server_port=port,
         prevent_thread_lock=True,
         show_api=False,
+        ssr_mode=False,
     )
-    _attach_api_routes(demo.server_app)
+    for target_app in (getattr(demo, "app", None), getattr(demo, "server_app", None)):
+        if target_app is not None:
+            _attach_api_routes(target_app)
 
     # Giữ tiến trình chính sống để phục vụ cả Gradio UI và REST API cho Vercel
     while True:
