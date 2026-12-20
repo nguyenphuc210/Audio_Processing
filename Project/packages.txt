@@ -1,0 +1,5 @@
+espeak-ng
+ffmpeg
+libsndfile1
+libgomp1
+

@@ -51,6 +51,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(BASE_DIR, "demo_outputs")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 PREDICTOR_CKPT_PATH = os.path.join(BASE_DIR, "checkpoints", "prosody_predictor_best.pt")
+if not os.path.exists(PREDICTOR_CKPT_PATH):
+    _alt_ckpt = os.path.join(BASE_DIR, "prosody_predictor_best.pt")
+    if os.path.exists(_alt_ckpt):
+        PREDICTOR_CKPT_PATH = _alt_ckpt
 _PREDICTOR_CACHE = None
 
 
@@ -121,6 +125,10 @@ def get_prosody_cluster_stats():
     if _CLUSTER_STATS_CACHE is not None:
         return _CLUSTER_STATS_CACHE
     ds_path = os.path.join(BASE_DIR, "data", "processed", "prosody_dataset.pt")
+    if not os.path.exists(ds_path):
+        _alt_ds = os.path.join(BASE_DIR, "prosody_dataset.pt")
+        if os.path.exists(_alt_ds):
+            ds_path = _alt_ds
     f0_centers = np.linspace(-2.0, 2.0, 15, dtype=np.float64)
     speaker_stats = {"el_nam": (5.0544, 0.2124), "el_nu": (5.5435, 0.2083)}
     if os.path.exists(ds_path):

@@ -1,18 +1,31 @@
 /* Frontend Controller for Conversational Vietnamese TTS */
 
 const DEFAULT_LOCAL_API = "http://127.0.0.1:8000";
+const DEFAULT_CLOUD_API = "https://nhphuc210-vn-conv-tts.hf.space";
 const STORAGE_KEY = "conv_tts_api_base_url";
 
 function resolveInitialApiUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const queryApi = params.get("api");
+  if (queryApi) return queryApi.replace(/\/+$/, "");
+
   const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) return saved.replace(/\/+$/, "");
+  // Nếu trang chạy trên HTTPS (Vercel) nhưng localStorage vẫn lưu http://127.0.0.1 cũ thì tự nâng lên Cloud API
+  if (saved) {
+    const cleaned = saved.replace(/\/+$/, "");
+    const isLocalHost = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+    if (isLocalHost || !cleaned.startsWith("http://127.0.0.1")) {
+      return cleaned;
+    }
+  }
   // Nếu được phục vụ trực tiếp từ FastAPI cục bộ (port 8000) thì dùng cùng origin
   if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
     if (window.location.port === "8000") {
       return window.location.origin;
     }
+    return DEFAULT_LOCAL_API;
   }
-  return DEFAULT_LOCAL_API;
+  return DEFAULT_CLOUD_API;
 }
 
 let apiBaseUrl = resolveInitialApiUrl();

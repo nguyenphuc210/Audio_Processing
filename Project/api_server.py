@@ -326,13 +326,29 @@ async def get_audio_file(filename: str):
     return FileResponse(path, media_type="audio/wav", filename=safe_name)
 
 
-# Phục vụ giao diện web HTML tĩnh khi chạy FastAPI cục bộ
+# Phục vụ giao diện web HTML tĩnh khi chạy FastAPI cục bộ hoặc trên Hugging Face Spaces
 if os.path.isdir(FRONTEND_DIR):
     @app.get("/", include_in_schema=False)
     async def serve_frontend_index():
         return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
 
     app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+elif os.path.exists(os.path.join(BASE_DIR, "index.html")):
+    @app.get("/", include_in_schema=False)
+    async def serve_root_index():
+        return FileResponse(os.path.join(BASE_DIR, "index.html"))
+
+    @app.get("/app.js", include_in_schema=False)
+    async def serve_root_js():
+        return FileResponse(os.path.join(BASE_DIR, "app.js"))
+
+    @app.get("/styles.css", include_in_schema=False)
+    async def serve_root_css():
+        return FileResponse(os.path.join(BASE_DIR, "styles.css"))
+else:
+    @app.get("/", include_in_schema=False)
+    async def serve_api_root():
+        return {"status": "ok", "service": "Conversational Vietnamese TTS API"}
 
 
 if __name__ == "__main__":
